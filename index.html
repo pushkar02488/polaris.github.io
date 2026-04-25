@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<!-- saved from url=(0056)file:///C:/Users/hp/Downloads/polaris_training_ipad.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polaris Training — UNITY ESS Field Manual 2026</title>
+<link href="./Polaris Training — UNITY ESS Field Manual 2026_files/css2" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f7ff;
+  --bg2: #e4f0fb;
+  --surface: #ffffff;
+  --navy: #0d2e5a;
+  --navy2: #0a6abf;
+  --amber: #3cb54a;
+  --amber2: #5cd46a;
+  --green: #1a7a4a;
+  --red: #c0392b;
+  --text: #0d1f3c;
+  --muted: #4a6080;
+  --border: #c5ddf5;
+  --track1: #0d2e5a;
+  --track2: #1a5c35;
+  --track3: #0a6abf;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Source Sans 3', sans-serif;
+  --font-mono: 'Courier Prime', monospace;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
+.sidebar { position: fixed; left:0; top:0; bottom:0; width:260px; background: var(--navy); overflow-y: auto; z-index: 100; display: flex; flex-direction: column; border-right: 3px solid var(--amber); }
+.sidebar-logo { padding: 24px 20px 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.sidebar-logo .logo-text { font-family: var(--font-display); font-size: 1.4rem; color: var(--amber); letter-spacing: 1px; }
+.sidebar-logo .logo-sub { font-family: var(--font-mono); font-size: 0.6rem; color: rgba(255,255,255,0.4); letter-spacing: 3px; margin-top: 2px; }
+.progress-bar-wrap { padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.progress-label { font-size: 0.7rem; color: rgba(255,255,255,0.4); font-family: var(--font-mono); letter-spacing: 2px; margin-bottom: 6px; }
+.progress-bar { height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; }
+.progress-fill { height: 100%; background: var(--amber); border-radius: 2px; transition: width 0.4s ease; width: 0%; }
+.track-group { padding: 8px 0; }
+.track-label { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 3px; padding: 8px 20px 4px; color: rgba(255,255,255,0.35); text-transform: uppercase; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 8px 20px; cursor: pointer; transition: all 0.15s; border-left: 3px solid transparent; color: rgba(255,255,255,0.55); font-size: 0.82rem; }
+.nav-item:hover { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.9); }
+.nav-item.active { background: rgba(60,181,74,0.12); border-left-color: var(--amber); color: var(--amber); }
+.nav-num { font-family: var(--font-mono); font-size: 0.65rem; color: rgba(255,255,255,0.25); min-width: 20px; }
+.nav-item.active .nav-num { color: var(--amber); }
+.nav-check { font-size: 0.7rem; color: transparent; margin-left: auto; transition: color 0.2s; }
+.main { margin-left: 260px; min-height: 100vh; }
+.cover { min-height: 100vh; background: var(--navy); display: flex; flex-direction: column; justify-content: center; padding: 80px 60px; position: relative; overflow: hidden; }
+.cover::before { content: ''; position: absolute; top: -100px; right: -100px; width: 500px; height: 500px; border: 1px solid rgba(60,181,74,0.15); border-radius: 50%; }
+.cover::after { content: ''; position: absolute; bottom: -80px; left: -80px; width: 350px; height: 350px; border: 1px solid rgba(60,181,74,0.08); border-radius: 50%; }
+.cover-tag { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 4px; color: var(--amber); margin-bottom: 24px; }
+.cover h1 { font-family: var(--font-display); font-size: clamp(2.8rem, 5vw, 5rem); color: #ffffff; line-height: 1.1; margin-bottom: 16px; }
+.cover h1 span { color: var(--amber); }
+.cover-desc { font-size: 1.05rem; color: rgba(255,255,255,0.55); max-width: 520px; line-height: 1.8; margin-bottom: 48px; }
+.cover-meta { display: flex; gap: 40px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 32px; }
+.cover-meta-label { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 3px; color: rgba(255,255,255,0.3); margin-bottom: 4px; }
+.cover-meta-val { font-size: 0.92rem; color: rgba(255,255,255,0.7); }
+.cover-tracks { display: flex; flex-direction: column; gap: 12px; margin: 40px 0; }
+.cover-track { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; cursor: pointer; transition: all 0.2s; background: rgba(255,255,255,0.03); }
+.cover-track:hover { background: rgba(255,255,255,0.07); border-color: var(--amber); }
+.cover-track-num { font-family: var(--font-display); font-size: 2rem; color: var(--amber); min-width: 40px; }
+.cover-track-title { font-size: 0.95rem; color: #fff; font-weight: 600; }
+.cover-track-desc { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-top: 2px; }
+.start-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--amber); color: var(--navy); font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; letter-spacing: 2px; padding: 14px 32px; border: none; border-radius: 4px; cursor: pointer; transition: all 0.2s; }
+.start-btn:hover { background: var(--amber2); transform: translateY(-2px); }
+.chapter-page { display: none; padding: 48px 56px 80px; max-width: 860px; }
+.chapter-page.active { display: block; }
+.chapter-header { margin-bottom: 40px; padding-bottom: 24px; border-bottom: 2px solid var(--border); }
+.chapter-track-tag { display: inline-block; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 3px; padding: 4px 12px; border-radius: 2px; margin-bottom: 14px; }
+.tag-t1 { background: rgba(13,46,90,0.1); color: var(--track1); border: 1px solid rgba(13,46,90,0.2); }
+.tag-t2 { background: rgba(26,92,53,0.1); color: var(--track2); border: 1px solid rgba(26,92,53,0.2); }
+.tag-t3 { background: rgba(10,106,191,0.1); color: var(--track3); border: 1px solid rgba(10,106,191,0.2); }
+.chapter-num { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); letter-spacing: 2px; margin-bottom: 8px; }
+.chapter-title { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.8rem); color: var(--navy); line-height: 1.2; margin-bottom: 10px; }
+.chapter-subtitle { font-size: 1rem; color: var(--muted); line-height: 1.6; }
+.prose { font-size: 0.97rem; line-height: 1.85; color: #1a2a4a; margin-bottom: 20px; }
+.prose strong { color: var(--navy); font-weight: 600; }
+h3.section-head { font-family: var(--font-display); font-size: 1.3rem; color: var(--navy); margin: 36px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+h4.sub-head { font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; color: var(--navy2); margin: 24px 0 8px; }
+.callout { border-left: 4px solid var(--amber); background: rgba(60,181,74,0.06); padding: 16px 20px; border-radius: 0 6px 6px 0; margin: 20px 0; font-size: 0.92rem; line-height: 1.7; }
+.callout.blue { border-left-color: var(--navy); background: rgba(13,46,90,0.05); }
+.callout.green { border-left-color: var(--green); background: rgba(26,122,74,0.05); }
+.callout.red { border-left-color: var(--red); background: rgba(192,57,43,0.05); }
+.callout-title { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 3px; color: var(--amber); margin-bottom: 6px; }
+.callout.blue .callout-title { color: var(--navy); }
+.callout.green .callout-title { color: var(--green); }
+.callout.red .callout-title { color: var(--red); }
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 20px 0; }
+.info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 16px; box-shadow: 0 1px 4px rgba(10,106,191,0.07); }
+.info-card-label { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 3px; color: var(--muted); margin-bottom: 6px; }
+.info-card-val { font-family: var(--font-display); font-size: 1.6rem; color: var(--navy); }
+.info-card-desc { font-size: 0.78rem; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+.table-wrap { overflow-x: auto; margin: 20px 0; border-radius: 8px; border: 1px solid var(--border); }
+table.data-table { width: 100%; border-collapse: collapse; background: var(--surface); }
+table.data-table th { background: var(--navy); color: rgba(255,255,255,0.9); font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 2px; padding: 12px 14px; text-align: left; white-space: nowrap; }
+table.data-table td { padding: 11px 14px; font-size: 0.88rem; border-bottom: 1px solid var(--border); }
+table.data-table tr:last-child td { border-bottom: none; }
+table.data-table tr:hover td { background: var(--bg); }
+table.data-table td strong { color: var(--navy); }
+.td-highlight { color: var(--green); font-weight: 600; font-family: var(--font-mono); }
+.td-warn { color: var(--red); font-weight: 600; }
+.td-amber { color: var(--amber); font-weight: 600; font-family: var(--font-mono); }
+.step-list { list-style: none; display: flex; flex-direction: column; gap: 16px; margin: 20px 0; }
+.step-item { display: flex; gap: 16px; }
+.step-num { min-width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: var(--amber); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.step-body { font-size: 0.92rem; line-height: 1.7; }
+.step-body strong { color: var(--navy); display: block; margin-bottom: 2px; font-size: 0.95rem; }
+.formula-box { background: var(--navy); color: #fff; border-radius: 8px; padding: 20px 24px; margin: 20px 0; font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.8; }
+.formula-box .formula-title { font-size: 0.62rem; letter-spacing: 3px; color: var(--amber); margin-bottom: 10px; }
+.formula-box .formula { font-size: 1rem; color: var(--amber2); }
+.formula-box .formula-note { font-size: 0.75rem; color: rgba(255,255,255,0.45); margin-top: 8px; }
+.example-box { background: rgba(26,122,74,0.05); border: 1px solid rgba(26,122,74,0.2); border-radius: 8px; padding: 20px 22px; margin: 20px 0; }
+.example-title { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 3px; color: var(--green); margin-bottom: 10px; }
+.tool-box { background: var(--surface); border: 2px solid var(--navy2); border-radius: 10px; padding: 28px; margin: 28px 0; box-shadow: 0 2px 12px rgba(10,106,191,0.10); }
+.tool-title { font-family: var(--font-display); font-size: 1.3rem; color: var(--navy); margin-bottom: 4px; }
+.tool-subtitle { font-size: 0.82rem; color: var(--muted); margin-bottom: 24px; }
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group label { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 2px; color: var(--muted); }
+.form-group input, .form-group select { background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 10px 12px; font-size: 0.9rem; font-family: var(--font-body); color: var(--text); transition: border-color 0.15s; }
+.form-group input:focus, .form-group select:focus { outline: none; border-color: var(--navy); }
+.calc-btn { background: var(--navy); color: var(--amber); font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 2px; padding: 12px 28px; border: none; border-radius: 5px; cursor: pointer; margin-top: 8px; transition: all 0.2s; }
+.calc-btn:hover { background: var(--navy2); transform: translateY(-1px); }
+.result-box { display: none; margin-top: 20px; padding: 20px; background: var(--bg); border-radius: 8px; border: 1px solid var(--border); }
+.result-box.show { display: block; }
+.result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.result-item { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
+.result-label { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 2px; color: var(--muted); margin-bottom: 4px; }
+.result-val { font-family: var(--font-display); font-size: 1.5rem; color: var(--navy); }
+.result-val.green { color: var(--green); }
+.result-val.amber { color: var(--amber); }
+.result-val.red { color: var(--red); }
+.result-unit { font-size: 0.75rem; color: var(--muted); }
+.result-note { font-size: 0.82rem; color: var(--muted); line-height: 1.6; padding-top: 12px; border-top: 1px solid var(--border); }
+.result-recommend { background: var(--navy); color: #fff; border-radius: 6px; padding: 14px 16px; margin-top: 12px; }
+.result-recommend-label { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 3px; color: var(--amber); margin-bottom: 6px; }
+.result-recommend-text { font-size: 0.9rem; line-height: 1.6; }
+.dtree-node { background: var(--surface); border: 2px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
+.dtree-question { font-size: 0.95rem; font-weight: 600; color: var(--navy); margin-bottom: 12px; }
+.dtree-options { display: flex; gap: 10px; flex-wrap: wrap; }
+.dtree-btn { padding: 8px 18px; border-radius: 4px; border: 1px solid var(--navy); background: transparent; color: var(--navy); font-family: var(--font-mono); font-size: 0.72rem; cursor: pointer; transition: all 0.15s; letter-spacing: 1px; }
+.dtree-btn:hover, .dtree-btn.selected { background: var(--navy); color: var(--amber); }
+.dtree-result { display: none; background: var(--navy); color: #fff; border-radius: 8px; padding: 24px; margin-top: 12px; }
+.dtree-result.show { display: block; }
+.dtree-result-model { font-family: var(--font-display); font-size: 2rem; color: var(--amber); margin-bottom: 8px; }
+.dtree-result-why { font-size: 0.88rem; color: rgba(255,255,255,0.7); line-height: 1.7; }
+.dtree-restart { margin-top: 14px; background: rgba(255,255,255,0.1); border: none; color: #fff; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-family: var(--font-mono); font-size: 0.7rem; }
+.chapter-nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-top: 1px solid var(--border); margin-top: 48px; }
+.ch-nav-btn { display: flex; align-items: center; gap: 8px; background: transparent; border: 1px solid var(--border); color: var(--navy); padding: 10px 20px; border-radius: 5px; cursor: pointer; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 1px; transition: all 0.15s; }
+.ch-nav-btn:hover { background: var(--navy); color: var(--amber); border-color: var(--navy); }
+.ch-nav-btn:disabled { opacity: 0.3; cursor: default; }
+.ch-nav-btn:disabled:hover { background: transparent; color: var(--navy); border-color: var(--border); }
+.ch-nav-center { font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); letter-spacing: 2px; }
+.mark-done-btn { background: var(--green); color: #fff; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 1px; transition: all 0.2s; }
+.mark-done-btn:hover { background: #155e38; }
+.mark-done-btn.done { background: #888; cursor: default; }
+.tariff-disclaimer { font-family: var(--font-mono); font-size: 0.68rem; background: rgba(192,57,43,0.06); border: 1px solid rgba(192,57,43,0.2); padding: 10px 14px; border-radius: 4px; color: var(--red); margin-bottom: 16px; line-height: 1.5; }
+.mobile-toggle { display: none; position: fixed; top: 16px; left: 16px; z-index: 200; background: var(--navy); color: var(--amber); border: none; padding: 10px 14px; border-radius: 5px; cursor: pointer; font-size: 1.1rem; }
+@media(max-width: 768px) {
+  .mobile-toggle { display: block; }
+  .sidebar { left: -260px; transition: left 0.3s ease; }
+  .sidebar.open { left: 0; }
+  .main { margin-left: 0; }
+  .chapter-page { padding: 60px 24px 60px; }
+  .cover { padding: 80px 24px 60px; }
+  .form-row { grid-template-columns: 1fr; }
+}
+.pill { display: inline-block; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 2px; padding: 3px 10px; border-radius: 100px; margin: 2px; }
+.pill-a { background: rgba(13,46,90,0.1); color: var(--track1); border: 1px solid rgba(13,46,90,0.2); }
+.pill-b { background: rgba(60,181,74,0.1); color: #1a5c20; border: 1px solid rgba(60,181,74,0.3); }
+.pill-c { background: rgba(10,106,191,0.1); color: var(--track3); border: 1px solid rgba(10,106,191,0.2); }
+.section-divider { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+.copyright-footer { font-family: var(--font-mono); font-size: 0.58rem; color: var(--muted); text-align: center; padding: 20px 0 8px; border-top: 1px solid var(--border); margin-top: 40px; line-height: 1.7; letter-spacing: 0.5px; }
+.copyright-cover { font-family: var(--font-mono); font-size: 0.58rem; color: rgba(255,255,255,0.25); text-align: center; padding-top: 24px; margin-top: 32px; border-top: 1px solid rgba(255,255,255,0.08); line-height: 1.7; letter-spacing: 0.5px; }
+.bill-section { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 16px 0; }
+.bill-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; font-size: 0.88rem; border-bottom: 1px solid var(--border); }
+.bill-row:last-child { border-bottom: none; }
+.bill-row.highlight { background: rgba(60,181,74,0.06); font-weight: 600; }
+.bill-row.total { background: var(--navy); color: #fff; font-weight: 700; font-family: var(--font-mono); }
+.bill-key { color: var(--muted); font-size: 0.82rem; }
+.bill-val { font-family: var(--font-mono); font-size: 0.88rem; }
+</style>
+</head>
+<body>
+<button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-text">Polaris</div>
+    <div class="logo-sub">UNITY ESS · FIELD MANUAL 2026</div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-label">PROGRESS</div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+  <div class="track-group">
+    <div class="track-label">Track 1 — Foundation</div>
+    <div class="nav-item active" onclick="goTo(&#39;cover&#39;)" id="nav-cover"><span class="nav-num">00</span> Introduction<span class="nav-check">✓</span></div>
+    <div class="nav-item" onclick="goTo(&#39;ch1&#39;)" id="nav-ch1"><span class="nav-num">01</span> Electricity Basics<span class="nav-check">✓</span></div>
+    <div class="nav-item" onclick="goTo(&#39;ch2&#39;)" id="nav-ch2"><span class="nav-num">02</span> What is BESS?<span class="nav-check">✓</span></div>
+    <div class="nav-item" onclick="goTo(&#39;ch3&#39;)" id="nav-ch3"><span class="nav-num">03</span> Reading an Electricity Bill<span class="nav-check">✓</span></div>
+    <div class="nav-item" onclick="goTo(&#39;ch4&#39;)" id="nav-ch4"><span class="nav-num">04</span> Consumption Patterns<span class="nav-check">✓</span></div>
+    <div class="nav-item" onclick="goTo(&#39;ch5&#39;)" id="nav-ch5"><span class="nav-num">05</span> LFP Technology<span class="nav-check">✓</span></div>
+    <div class="nav-item" onclick="goTo(&#39;ch6&#39;)" id="nav-ch6"><span class="nav-num">06</span> UNITY Product Line<span class="nav-check">✓</span></div>
+  </div>
+  <div class="track-group">
+    <div class="track-label">Track 2 — Sizing &amp; Assessment</div>
+    <div class="nav-item" onclick="goTo(&#39;ch7&#39;)" id="nav-ch7"><span class="nav-num">07</span> Thumb Rules<span class="nav-check">✓</span></div>
+    <div class="nav-item" onclick="goTo(&#39;ch8&#39;)" id="nav-ch8"><span class="nav-num">08</span> Site Assessment from Bill<span class="nav-check">✓</span></div>
+    <div class="nav-item" onclick="goTo(&#39;ch9&#39;)" id="nav-ch9"><span class="nav-num">09</span> BESS Sizing Calculator<span class="nav-check">✓</span></div>
+    <div class="nav-item" onclick="goTo(&#39;ch10&#39;)" id="nav-ch10"><span class="nav-num">10</span> Product Decision Tree<span class="nav-check">✓</span></div>
+  </div>
+  <div class="track-group">
+    <div class="track-label">Track 3 — Policy &amp; Sales</div>
+    <div class="nav-item" onclick="goTo(&#39;ch11&#39;)" id="nav-ch11"><span class="nav-num">11</span> Maharashtra Policy<span class="nav-check">✓</span></div>
+    <div class="nav-item" onclick="goTo(&#39;ch12&#39;)" id="nav-ch12"><span class="nav-num">12</span> ALMM &amp; Solar Regulations<span class="nav-check">✓</span></div>
+    <div class="nav-item" onclick="goTo(&#39;ch13&#39;)" id="nav-ch13"><span class="nav-num">13</span> ROI Calculator<span class="nav-check">✓</span></div>
+    <div class="nav-item" onclick="goTo(&#39;ch14&#39;)" id="nav-ch14"><span class="nav-num">14</span> Sales Playbook<span class="nav-check">✓</span></div>
+  </div>
+</nav>
+<div class="main">
+<div class="cover" id="cover" style="display: flex;">
+  <div class="cover-tag">POLARIS TEAM · CONFIDENTIAL · 2026</div>
+  <h1>The Complete<br><span>BESS Sales</span><br>Field Manual</h1>
+  <p class="cover-desc">From understanding what a unit of electricity is, to sizing a system, reading a customer's bill, applying the new policy, and closing the deal — everything in one place.</p>
+  <div class="cover-tracks">
+    <div class="cover-track" onclick="goTo(&#39;ch1&#39;)"><div class="cover-track-num">1</div><div><div class="cover-track-title">Foundation — Chapters 1 to 6</div><div class="cover-track-desc">Electricity basics · BESS · Reading bills · Consumption patterns · LFP · UNITY products</div></div></div>
+    <div class="cover-track" onclick="goTo(&#39;ch7&#39;)"><div class="cover-track-num">2</div><div><div class="cover-track-title">Sizing &amp; Assessment — Chapters 7 to 10</div><div class="cover-track-desc">Thumb rules · Site assessment · BESS sizing calculator · Product decision tree</div></div></div>
+    <div class="cover-track" onclick="goTo(&#39;ch11&#39;)"><div class="cover-track-num">3</div><div><div class="cover-track-title">Policy &amp; Sales — Chapters 11 to 14</div><div class="cover-track-desc">Maharashtra RE policy · ALMM · ROI calculator · Sales playbook</div></div></div>
+  </div>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><div class="cover-meta-label">PRODUCT</div><div class="cover-meta-val">UNITY ESS — Models A, B, C</div></div>
+    <div class="cover-meta-item"><div class="cover-meta-label">STATES</div><div class="cover-meta-val">MH · MP · RJ · UK · GJ</div></div>
+    <div class="cover-meta-item"><div class="cover-meta-label">TARIFF DATA</div><div class="cover-meta-val">FY 2025-26 (Verified)</div></div>
+    <div class="cover-meta-item"><div class="cover-meta-label">POLICY</div><div class="cover-meta-val">MH RE &amp; BESS Policy 2025-36</div></div>
+  </div>
+  <div style="margin-top:40px;"><button class="start-btn" onclick="goTo(&#39;ch1&#39;)">START CHAPTER 1 →</button></div>
+  <div class="copyright-cover">© 2026 Polaris™. All rights reserved. This document is the intellectual property of Polaris and is intended solely for internal use by the Polaris Team. Unauthorised reproduction, distribution, or sharing outside the organisation is strictly prohibited.</div>
+</div>
+
+<div class="chapter-page" id="ch1">
+  <div class="chapter-header"><span class="chapter-track-tag tag-t1">TRACK 1 — FOUNDATION</span><div class="chapter-num">CHAPTER 01 OF 14</div><h1 class="chapter-title">Electricity Basics — What You Must Know</h1><p class="chapter-subtitle">Before you can sell a BESS system, you must understand electricity the way a customer understands it — through their bill and their pain.</p></div>
+  <h3 class="section-head">The Three Numbers That Matter</h3>
+  <p class="prose">Every conversation with a customer will revolve around three words: <strong>Watt, kilowatt, and unit</strong>. If you can explain these clearly, you will immediately sound more credible than 90% of your competition.</p>
+  <div class="info-grid">
+    <div class="info-card"><div class="info-card-label">WATT (W)</div><div class="info-card-val">Power</div><div class="info-card-desc">How fast electricity is being used right now. Like the speed of a car.</div></div>
+    <div class="info-card"><div class="info-card-label">KILOWATT (kW)</div><div class="info-card-val">1,000 W</div><div class="info-card-desc">1000 Watts. A typical AC is 1.5 kW. A small factory motor may be 10 kW.</div></div>
+    <div class="info-card"><div class="info-card-label">UNIT / kWh</div><div class="info-card-val">Energy</div><div class="info-card-desc">1 kW used for 1 hour = 1 unit (kWh). This is what the DISCOM charges you for.</div></div>
+    <div class="info-card"><div class="info-card-label">kVA</div><div class="info-card-val">Apparent Power</div><div class="info-card-desc">kVA = kW ÷ Power Factor. HT customers are billed on kVA, not kW.</div></div>
+  </div>
+  <div class="callout"><div class="callout-title">SIMPLE ANALOGY — USE THIS WITH CUSTOMERS</div>Think of electricity like water in a pipe. <strong>kW is how wide the pipe is</strong> — the rate of flow. <strong>kWh (units) is how many litres flowed through</strong> — the total consumed. Your bill charges you for the litres (units), but also for having a wide pipe (demand/fixed charge).</div>
+  <h3 class="section-head">Power Factor — Why HT Customers Pay More</h3>
+  <p class="prose"><strong>Power Factor (PF)</strong> is a number between 0 and 1. It represents how efficiently a customer uses electricity. HT customers are billed in <strong>kVAh</strong> (not kWh). Formula: kVA = kW ÷ PF. If a customer draws 100 kW at PF 0.80 → billed for 100 ÷ 0.80 = <strong>125 kVA</strong>. They pay for 25 kVA they didn't productively use.</p>
+  <div class="callout blue"><div class="callout-title">BESS OPPORTUNITY</div>A BESS system can improve power factor by injecting reactive power. This directly reduces kVA billing for HT customers — a key ROI lever many customers don't know about.</div>
+  <h3 class="section-head">Demand Charges — The Hidden Cost</h3>
+  <p class="prose">Most LT and all HT customers pay two types of charges: (1) <strong>Energy charge</strong> — per unit consumed. (2) <strong>Demand charge</strong> — based on the maximum demand recorded in any 15-minute block during the month. You pay this even if the peak lasted just 15 minutes all month.</p>
+  <div class="callout"><div class="callout-title">KEY INSIGHT FOR SALES</div>If a factory runs one large machine for 15 minutes and spikes to 200 kVA — they pay demand charges for 200 kVA for the <strong>entire month</strong>. A BESS suppresses this spike by discharging at the peak. This is <strong>peak shaving</strong> — often the single biggest ROI driver.</div>
+  <h3 class="section-head">ToD — Time of Day Tariff</h3>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>TIME SLOT</th><th>TYPE</th><th>TARIFF IMPACT</th><th>BESS ACTION</th></tr></thead><tbody><tr><td>Morning 9 AM – 5 PM</td><td>Solar hours</td><td class="td-highlight">-15% to -20% rebate</td><td>Charge BESS (cheap)</td></tr><tr><td>Evening 6 PM – 10 PM</td><td>Peak hours</td><td class="td-warn">+20% to +25% surcharge</td><td>Discharge BESS (avoid peak rate)</td></tr><tr><td>Night 10 PM – 6 AM</td><td>Off-peak</td><td>Normal rate</td><td>Charge if cheap enough</td></tr></tbody></table></div>
+  <p class="prose">This ToD difference is the foundation of <strong>energy arbitrage</strong> — charge when cheap, discharge when expensive. A BESS does this automatically every day.</p>
+  <div class="chapter-nav"><button class="ch-nav-btn" disabled="">← PREVIOUS</button><div class="ch-nav-center">CH 01 / 14</div><div style="display:flex;gap:10px;"><button class="mark-done-btn" onclick="markDone(&#39;ch1&#39;,this)">MARK DONE ✓</button><button class="ch-nav-btn" onclick="goTo(&#39;ch2&#39;)">NEXT →</button></div></div>
+<div class="copyright-footer">© 2026 Polaris™. All rights reserved. This document is the intellectual property of Polaris and is intended solely for internal use by the Polaris Team. Unauthorised reproduction, distribution, or sharing outside the organisation is strictly prohibited.</div>
+</div>
+
+<div class="chapter-page" id="ch2">
+  <div class="chapter-header"><span class="chapter-track-tag tag-t1">TRACK 1 — FOUNDATION</span><div class="chapter-num">CHAPTER 02 OF 14</div><h1 class="chapter-title">What is BESS?</h1><p class="chapter-subtitle">Battery Energy Storage System — explained from zero, so you can explain it to anyone.</p></div>
+  <h3 class="section-head">The Simple Definition</h3>
+  <p class="prose">A <strong>Battery Energy Storage System (BESS)</strong> is a large, industrial battery that stores electricity when it is cheap or available, and releases it when electricity is expensive or unavailable. Think of it as a giant power bank — like the one you charge your phone with — but built for factories, buildings, and the electricity grid.</p>
+  <div class="callout"><div class="callout-title">HOW TO EXPLAIN BESS TO A CUSTOMER IN 30 SECONDS</div>"Right now, your factory pays ₹8 per unit at 7 PM. But at 11 AM, grid power costs ₹6.50. Our BESS charges itself during cheap hours and powers your factory during expensive hours — automatically. Plus, when your big compressor starts and spikes your demand — the BESS absorbs it so your demand charge doesn't shoot up. It pays for itself in 3–5 years."</div>
+  <h3 class="section-head">What Does a BESS Actually Do?</h3>
+  <ul class="step-list">
+    <li class="step-item"><div class="step-num">1</div><div class="step-body"><strong>Peak Shaving</strong> Reduces the highest demand spike recorded on the meter. Directly lowers the monthly demand charge.</div></li>
+    <li class="step-item"><div class="step-num">2</div><div class="step-body"><strong>Energy Arbitrage (ToD Shifting)</strong> Charges from cheap off-peak grid power. Discharges during peak tariff hours (6–10 PM). Customer pays less per unit effectively.</div></li>
+    <li class="step-item"><div class="step-num">3</div><div class="step-body"><strong>DG Diesel Replacement</strong> When grid fails, BESS powers the load instantly — no startup delay like a DG set. Eliminates ₹22–24/kWh diesel cost.</div></li>
+    <li class="step-item"><div class="step-num">4</div><div class="step-body"><strong>Solar Integration</strong> When paired with solar (Model B), BESS stores daytime solar generation and uses it in the evening — maximising self-consumption.</div></li>
+    <li class="step-item"><div class="step-num">5</div><div class="step-body"><strong>Grid Services (Utility scale)</strong> For large projects (Model C), BESS can provide ancillary services — frequency regulation, voltage support — to the grid operator and earn revenue.</div></li>
+  </ul>
+  <h3 class="section-head">Key Components Inside a BESS</h3>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>COMPONENT</th><th>WHAT IT DOES</th><th>UNITY EQUIVALENT</th></tr></thead><tbody><tr><td><strong>Battery Pack</strong></td><td>Stores energy chemically. Cells → modules → racks → pack.</td><td>LFP cells, liquid-cooled</td></tr><tr><td><strong>BMS</strong></td><td>Monitors every cell. Controls charging/discharging. Prevents overcharge, overheating.</td><td>Advanced BMS in all models</td></tr><tr><td><strong>PCS</strong></td><td>Converts DC (battery) to AC (grid/load) and vice versa. The inverter brain.</td><td>Integrated in Model A &amp; B</td></tr><tr><td><strong>EMS</strong></td><td>The intelligent controller. Decides when to charge/discharge based on tariff schedule.</td><td>Communicates via RS485/CAN/Ethernet</td></tr><tr><td><strong>Thermal Management</strong></td><td>Keeps batteries at optimal temperature. Critical in Indian climate.</td><td>Liquid cooling (A, C); Air cooling (B)</td></tr><tr><td><strong>Fire Suppression</strong></td><td>Automatic detection and suppression if thermal event occurs.</td><td>Aerosol + sprinklers (all models)</td></tr></tbody></table></div>
+  <h3 class="section-head">BESS vs DG Set</h3>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>PARAMETER</th><th>DG SET</th><th>BESS</th></tr></thead><tbody><tr><td>Cost per kWh</td><td class="td-warn">₹22–24/kWh (diesel)</td><td class="td-highlight">₹6–8/kWh (grid charging)</td></tr><tr><td>Startup time</td><td class="td-warn">15–30 seconds</td><td class="td-highlight">Instantaneous (&lt;20ms)</td></tr><tr><td>Noise</td><td class="td-warn">High (85–100 dB)</td><td class="td-highlight">Near silent (&lt;76 dB)</td></tr><tr><td>Emissions</td><td class="td-warn">CO2, NOx, particulate</td><td class="td-highlight">Zero at point of use</td></tr><tr><td>Peak shaving</td><td class="td-warn">No</td><td class="td-highlight">Yes — core function</td></tr><tr><td>Can earn revenue</td><td class="td-warn">No</td><td class="td-highlight">Yes — grid services, ToD arbitrage</td></tr></tbody></table></div>
+  <div class="chapter-nav"><button class="ch-nav-btn" onclick="goTo(&#39;ch1&#39;)">← PREVIOUS</button><div class="ch-nav-center">CH 02 / 14</div><div style="display:flex;gap:10px;"><button class="mark-done-btn" onclick="markDone(&#39;ch2&#39;,this)">MARK DONE ✓</button><button class="ch-nav-btn" onclick="goTo(&#39;ch3&#39;)">NEXT →</button></div></div>
+<div class="copyright-footer">© 2026 Polaris™. All rights reserved. This document is the intellectual property of Polaris and is intended solely for internal use by the Polaris Team. Unauthorised reproduction, distribution, or sharing outside the organisation is strictly prohibited.</div>
+</div>
+
+<div class="chapter-page" id="ch3">
+  <div class="chapter-header"><span class="chapter-track-tag tag-t1">TRACK 1 — FOUNDATION</span><div class="chapter-num">CHAPTER 03 OF 14</div><h1 class="chapter-title">Reading an Electricity Bill</h1><p class="chapter-subtitle">The bill is your primary data source in the field. Learn to extract every number that matters — in under 5 minutes.</p></div>
+  <h3 class="section-head">The 7 Numbers You Must Extract from Every Bill</h3>
+  <ul class="step-list">
+    <li class="step-item"><div class="step-num">1</div><div class="step-body"><strong>Sanctioned Load / Contract Demand (kW or kVA)</strong> Maximum connected load approved by DISCOM. LT = Sanctioned Load in kW. HT = Contract Demand in kVA. Tells you the size of the facility.</div></li>
+    <li class="step-item"><div class="step-num">2</div><div class="step-body"><strong>Maximum Demand Recorded (kVA)</strong> Highest 15-minute average demand in the billing month. Demand charges are calculated on this. If consistently near contract demand → strong peak shaving candidate.</div></li>
+    <li class="step-item"><div class="step-num">3</div><div class="step-body"><strong>Units Consumed (kWh or kVAh)</strong> Total energy in billing period. Divide by days to get daily consumption. Divide by 24 to estimate average load in kW.</div></li>
+    <li class="step-item"><div class="step-num">4</div><div class="step-body"><strong>Energy Charges (₹)</strong> Per-unit charge × units. Check if ToD tariff applies — peak hour charges may be shown separately.</div></li>
+    <li class="step-item"><div class="step-num">5</div><div class="step-body"><strong>Demand / Fixed Charges (₹)</strong> Monthly charge based on max demand recorded or sanctioned load. This is what peak shaving directly reduces.</div></li>
+    <li class="step-item"><div class="step-num">6</div><div class="step-body"><strong>Power Factor (PF)</strong> Below 0.90 for HT = PF penalty. Below 0.85 = significant extra kVA billing. BESS can help improve this.</div></li>
+    <li class="step-item"><div class="step-num">7</div><div class="step-body"><strong>Total Bill Amount (₹)</strong> Divide by units consumed = effective cost per unit (all-in). This is the real tariff — use this number in ROI calculations, not the listed energy tariff.</div></li>
+  </ul>
+  <h3 class="section-head">Typical MSEDCL HT Industrial Bill</h3>
+  <div class="bill-section">
+    <div class="bill-row highlight"><span class="bill-key">Contract Demand</span><span class="bill-val">200 kVA</span></div>
+    <div class="bill-row highlight"><span class="bill-key">Maximum Demand Recorded</span><span class="bill-val">185 kVA</span></div>
+    <div class="bill-row"><span class="bill-key">Units Consumed (kVAh)</span><span class="bill-val">42,000 kVAh</span></div>
+    <div class="bill-row"><span class="bill-key">Average Power Factor</span><span class="bill-val">0.87</span></div>
+    <div class="bill-row"><span class="bill-key">Energy Charges @ ₹7.10/kVAh</span><span class="bill-val">₹2,98,200</span></div>
+    <div class="bill-row"><span class="bill-key">Demand Charges @ ₹200/kVA × 185</span><span class="bill-val">₹37,000</span></div>
+    <div class="bill-row"><span class="bill-key">Fuel Adjustment Charges (FAC)</span><span class="bill-val">₹12,600</span></div>
+    <div class="bill-row"><span class="bill-key">Electricity Duty (16%)</span><span class="bill-val">₹47,712</span></div>
+    <div class="bill-row total"><span>TOTAL PAYABLE</span><span>₹3,95,512</span></div>
+  </div>
+  <div class="callout"><div class="callout-title">QUICK CALCULATION</div>Effective cost = ₹3,95,512 ÷ 42,000 kVAh = <strong>₹9.42 per kVAh</strong>. Even though the energy tariff is ₹7.10, the real all-in cost is ₹9.42. Use this in your ROI calculation.</div>
+  <h3 class="section-head">State-wise DISCOM Tariff Reference — FY 2025-26</h3>
+  <div class="tariff-disclaimer">⚠ IMPORTANT: Rates below are derived from official MERC/MPERC/RERC/UERC/GERC orders for FY 2025-26. Always verify against the actual customer bill before quoting ROI figures. Tariffs are revised annually.</div>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>STATE</th><th>DISCOM</th><th>LT COMMERCIAL</th><th>LT INDUSTRIAL</th><th>HT INDUSTRIAL</th><th>DEMAND CHARGE</th></tr></thead><tbody>
+    <tr><td><strong>Maharashtra</strong></td><td>MSEDCL</td><td>~₹9.50–10.50/kWh</td><td>~₹7.50–8.50/kWh</td><td>~₹7.10/kVAh</td><td>~₹200–235/kVA/month</td></tr>
+    <tr><td><strong>Madhya Pradesh</strong></td><td>MPPKVVCL / MPMKVVCL</td><td>₹8.00–9.50/kWh</td><td>₹7.50–8.50/kWh</td><td>₹10.20–11.00/kWh</td><td>Per kVA/month (varies)</td></tr>
+    <tr><td><strong>Rajasthan</strong></td><td>JVVNL / AVVNL / JdVVNL</td><td>₹8.00–8.50/kWh</td><td>₹7.00–8.00/kWh</td><td>₹6.50/kWh @ 11 kV</td><td>₹300/kVA/month</td></tr>
+    <tr><td><strong>Uttarakhand</strong></td><td>UPCL</td><td>₹7.50/kVAh</td><td>₹7.50–7.80/kWh</td><td>₹7.50/kVAh</td><td>Per kVA/month</td></tr>
+    <tr><td><strong>Gujarat</strong></td><td>DGVCL / PGVCL / MGVCL</td><td>₹4.65/kWh</td><td>₹4.65/kWh</td><td>See actual bill</td><td>₹555/kVA (excess CD)</td></tr>
+  </tbody></table></div>
+  <div class="callout blue"><div class="callout-title">GUJARAT — IMPORTANT NOTE FOR SALES</div>Gujarat LT tariffs are significantly lower than other states. Lead with <strong>DG replacement</strong> and <strong>demand charge reduction</strong> as primary value in Gujarat. Do not use Maharashtra tariff examples with a Gujarat customer.</div>
+  <div class="chapter-nav"><button class="ch-nav-btn" onclick="goTo(&#39;ch2&#39;)">← PREVIOUS</button><div class="ch-nav-center">CH 03 / 14</div><div style="display:flex;gap:10px;"><button class="mark-done-btn" onclick="markDone(&#39;ch3&#39;,this)">MARK DONE ✓</button><button class="ch-nav-btn" onclick="goTo(&#39;ch4&#39;)">NEXT →</button></div></div>
+<div class="copyright-footer">© 2026 Polaris™. All rights reserved. This document is the intellectual property of Polaris and is intended solely for internal use by the Polaris Team. Unauthorised reproduction, distribution, or sharing outside the organisation is strictly prohibited.</div>
+</div>
+
+<div class="chapter-page" id="ch4">
+  <div class="chapter-header"><span class="chapter-track-tag tag-t1">TRACK 1 — FOUNDATION</span><div class="chapter-num">CHAPTER 04 OF 14</div><h1 class="chapter-title">Understanding Consumption Patterns</h1><p class="chapter-subtitle">Different customers consume electricity differently. Knowing their pattern tells you exactly how to size and pitch a BESS system.</p></div>
+  <h3 class="section-head">The 4 Customer Consumption Types You Will Meet</h3>
+  <h4 class="sub-head">Type 1 — Single Shift Factory (8 AM – 6 PM)</h4>
+  <p class="prose">High consumption during day shift. Almost no load at night. Most common MSME profile. Demand peaks when all machines start together in the morning (inrush current = demand spike).</p>
+  <div class="callout green"><div class="callout-title">BESS OPPORTUNITY</div>Peak shaving on morning startup spike. Solar + BESS (Model B) to maximise self-consumption. DG replacement for afternoon power cuts.</div>
+  <h4 class="sub-head">Type 2 — Double/Triple Shift Factory (18–24 hrs)</h4>
+  <p class="prose">Continuous high load. Relatively flat demand but process peaks at shift start times. Very high monthly units. DG diesel cost is massive if power cuts occur.</p>
+  <div class="callout green"><div class="callout-title">BESS OPPORTUNITY</div>ToD arbitrage — charge cheap during day, use at peak hours. Reduce demand spikes at shift change. DG replacement. Model A or Model B.</div>
+  <h4 class="sub-head">Type 3 — Commercial Office / IT Park (9 AM – 9 PM)</h4>
+  <p class="prose">Peak during business hours. AC and lighting dominate. Sharp evening peak from 6–9 PM. Power quality issues important — UPS-sensitive loads.</p>
+  <div class="callout green"><div class="callout-title">BESS OPPORTUNITY</div>ToD saving — charge cheap in afternoon, discharge in peak evening slot. Rooftop solar + BESS ideal. Model A or Model B.</div>
+  <h4 class="sub-head">Type 4 — RE Developer / Utility (Grid-scale)</h4>
+  <p class="prose">Solar project developer needs to store daytime generation for evening despatch. Or a DISCOM needs grid frequency support and feeder stability.</p>
+  <div class="callout green"><div class="callout-title">BESS OPPORTUNITY</div>Co-located solar+BESS (mandatory from April 2026 for &gt;100 kW). Model C containerised system. Ancillary services revenue. DISCOM ESO compliance.</div>
+  <h3 class="section-head">The 5 Questions to Ask Every Customer</h3>
+  <ul class="step-list">
+    <li class="step-item"><div class="step-num">Q1</div><div class="step-body"><strong>"What are your working hours and how many shifts do you run?"</strong> Single shift = peak shaving focus. Multi-shift = arbitrage + reliability focus.</div></li>
+    <li class="step-item"><div class="step-num">Q2</div><div class="step-body"><strong>"How many hours of power cut do you face per day?"</strong> Every hour of DG = ₹22–24/kWh cost. Determines DG replacement opportunity.</div></li>
+    <li class="step-item"><div class="step-num">Q3</div><div class="step-body"><strong>"Do you have solar or are you planning to install solar?"</strong> Yes → Model B is the right fit. Planning → create bundled solar+BESS proposal.</div></li>
+    <li class="step-item"><div class="step-num">Q4</div><div class="step-body"><strong>"What is your monthly electricity bill amount?"</strong> Use 10–15% of bill as indicative annual BESS saving to start the ROI conversation.</div></li>
+    <li class="step-item"><div class="step-num">Q5</div><div class="step-body"><strong>"Are you on HT or LT supply?"</strong> HT = demand charge + PF penalty opportunity. LT = ToD + DG focus.</div></li>
+  </ul>
+  <div class="chapter-nav"><button class="ch-nav-btn" onclick="goTo(&#39;ch3&#39;)">← PREVIOUS</button><div class="ch-nav-center">CH 04 / 14</div><div style="display:flex;gap:10px;"><button class="mark-done-btn" onclick="markDone(&#39;ch4&#39;,this)">MARK DONE ✓</button><button class="ch-nav-btn" onclick="goTo(&#39;ch5&#39;)">NEXT →</button></div></div>
+<div class="copyright-footer">© 2026 Polaris™. All rights reserved. This document is the intellectual property of Polaris and is intended solely for internal use by the Polaris Team. Unauthorised reproduction, distribution, or sharing outside the organisation is strictly prohibited.</div>
+</div>
+
+<div class="chapter-page" id="ch5">
+  <div class="chapter-header"><span class="chapter-track-tag tag-t1">TRACK 1 — FOUNDATION</span><div class="chapter-num">CHAPTER 05 OF 14</div><h1 class="chapter-title">LFP Battery Technology</h1><p class="chapter-subtitle">Why all UNITY products use Lithium Iron Phosphate — and how to explain it confidently to a sceptical customer.</p></div>
+  <h3 class="section-head">LFP vs NMC — The Two Chemistries</h3>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>PARAMETER</th><th>LFP (Lithium Iron Phosphate)</th><th>NMC (Nickel Manganese Cobalt)</th></tr></thead><tbody>
+    <tr><td>Safety</td><td class="td-highlight">Highest — no thermal runaway risk</td><td class="td-warn">Lower — fire risk if damaged</td></tr>
+    <tr><td>Cycle Life</td><td class="td-highlight">3,000–6,000 cycles</td><td>1,000–2,000 cycles</td></tr>
+    <tr><td>Operating Temp</td><td class="td-highlight">-20°C to 60°C</td><td>0°C to 45°C</td></tr>
+    <tr><td>Cost over lifecycle</td><td class="td-highlight">Lower</td><td>Higher</td></tr>
+    <tr><td>Best use case</td><td class="td-highlight">Stationary storage (BESS)</td><td>EVs, portable devices</td></tr>
+  </tbody></table></div>
+  <div class="callout"><div class="callout-title">WHY UNITY CHOSE LFP — SAY THIS TO CUSTOMERS</div>"We use LFP chemistry because safety is non-negotiable when you put a large battery next to your factory. LFP batteries cannot catch fire from internal failure — chemically stable even if overcharged or physically damaged. With 3,000+ charge cycles, a UNITY system lasts 10+ years at daily use."</div>
+  <h3 class="section-head">Understanding Battery Specs</h3>
+  <h4 class="sub-head">Capacity — kWh</h4>
+  <p class="prose">Total energy the battery can store. Model A stores 233–261 kWh. Think of it as the fuel tank size. Larger kWh = more hours of backup or more energy to shift from peak to off-peak.</p>
+  <h4 class="sub-head">C-Rate — 0.5C</h4>
+  <p class="prose"><strong>0.5C means the battery discharges at half its capacity per hour.</strong> A 261 kWh battery at 0.5C discharges at 130.5 kW — full discharge in 2 hours.</p>
+  <div class="formula-box"><div class="formula-title">C-RATE FORMULA</div><div class="formula">Discharge Power (kW) = Capacity (kWh) × C-rate</div><div class="formula-note">Example: 261 kWh × 0.5C = 130.5 kW discharge rate | Full discharge in 2 hours</div></div>
+  <h4 class="sub-head">SOC — State of Charge</h4>
+  <p class="prose">SOC = battery's current charge level (0–100%). BMS maintains SOC within safe limits (typically 10–90%) to protect cycle life. UNITY's SOC accuracy is ≤3% after balancing.</p>
+  <h4 class="sub-head">DoD — Depth of Discharge</h4>
+  <p class="prose">How much of the battery capacity is used per cycle. LFP handles high DoD (80–90%) well — another advantage over NMC.</p>
+  <div class="chapter-nav"><button class="ch-nav-btn" onclick="goTo(&#39;ch4&#39;)">← PREVIOUS</button><div class="ch-nav-center">CH 05 / 14</div><div style="display:flex;gap:10px;"><button class="mark-done-btn" onclick="markDone(&#39;ch5&#39;,this)">MARK DONE ✓</button><button class="ch-nav-btn" onclick="goTo(&#39;ch6&#39;)">NEXT →</button></div></div>
+<div class="copyright-footer">© 2026 Polaris™. All rights reserved. This document is the intellectual property of Polaris and is intended solely for internal use by the Polaris Team. Unauthorised reproduction, distribution, or sharing outside the organisation is strictly prohibited.</div>
+</div>
+
+<div class="chapter-page" id="ch6">
+  <div class="chapter-header"><span class="chapter-track-tag tag-t1">TRACK 1 — FOUNDATION</span><div class="chapter-num">CHAPTER 06 OF 14</div><h1 class="chapter-title">UNITY Product Line</h1><p class="chapter-subtitle">Three models. Understand each deeply — what it is, who it is for, and what makes it different.</p></div>
+  <h3 class="section-head">Model A — C&amp;I All-in-One System</h3>
+  <div class="callout blue"><div class="callout-title">ONE LINE DESCRIPTION</div>A self-contained, weatherproof outdoor cabinet integrating LFP batteries + BMS + inverter + liquid cooling + fire protection in one box. Plug it in. It works.</div>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>SPEC</th><th>MODEL A-105-233</th><th>MODEL A-125-261</th></tr></thead><tbody>
+    <tr><td>AC Power</td><td class="td-amber">105 kW</td><td class="td-amber">125 kW</td></tr>
+    <tr><td>Energy Capacity</td><td class="td-amber">233 kWh</td><td class="td-amber">261 kWh</td></tr>
+    <tr><td>Battery Voltage</td><td colspan="2">832V nominal / 728–936V range</td></tr>
+    <tr><td>System Efficiency</td><td colspan="2">&gt;86%</td></tr>
+    <tr><td>IP Rating</td><td colspan="2">IP66 — fully weatherproof</td></tr>
+    <tr><td>Operating Temp</td><td colspan="2">-25°C to 60°C</td></tr>
+    <tr><td>Cooling</td><td colspan="2">Liquid cooling</td></tr>
+    <tr><td>Scalability</td><td colspan="2"><strong>Up to 12 units in parallel</strong> → max 1,512 kW / 3,132 kWh</td></tr>
+    <tr><td>Certifications</td><td colspan="2">GB/T 36276, UN38.3, IEC62619, IEC62477</td></tr>
+    <tr><td>Indicative Price</td><td colspan="2" class="td-highlight">~₹50 Lakhs per unit</td></tr>
+  </tbody></table></div>
+  <p class="prose"><strong>Target:</strong> MSMEs, commercial buildings, DG replacement, peak shaving. Eligible for MSEDCL MSME bulk procurement program.</p>
+  <hr class="section-divider">
+  <h3 class="section-head">Model B — Hybrid Integrated System</h3>
+  <div class="callout blue"><div class="callout-title">ONE LINE DESCRIPTION</div>DC-coupled hybrid inverter integrating solar PV + battery at the DC bus. One system handles both — with fewer conversion losses than separate systems.</div>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>SPEC</th><th>B-100-261</th><th>B-250-522</th><th>B-500-1044</th></tr></thead><tbody>
+    <tr><td>AC Power</td><td class="td-amber">100 kW</td><td class="td-amber">250 kW</td><td class="td-amber">500 kW</td></tr>
+    <tr><td>Battery Energy</td><td class="td-amber">261 kWh</td><td class="td-amber">522 kWh</td><td class="td-amber">1,044 kWh</td></tr>
+    <tr><td>Max PV Input</td><td colspan="3">1,000V MPPT range 200–850V</td></tr>
+    <tr><td>IP Rating</td><td colspan="3">PCS: IP55 / Battery: IP54</td></tr>
+    <tr><td>Cooling</td><td colspan="3">Intelligent Air Cooling</td></tr>
+    <tr><td>Overload</td><td colspan="3">110% long-term capable</td></tr>
+    <tr><td>Indicative Price</td><td>~₹55L</td><td class="td-highlight">~₹80L</td><td>~₹1.4 Cr</td></tr>
+  </tbody></table></div>
+  <p class="prose"><strong>Target:</strong> C&amp;I open access consumers with solar. RE developers. Mandatory for &gt;100 kW solar projects from April 2026.</p>
+  <hr class="section-divider">
+  <h3 class="section-head">Model C — Containerised Utility-Scale System</h3>
+  <div class="callout blue"><div class="callout-title">ONE LINE DESCRIPTION</div>Fully integrated plug-and-play container with batteries + PCS + thermal management + fire suppression. Drop it on site, connect to grid, commission. Built for MW-scale.</div>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>SPEC</th><th>MODEL C-5.00 MWh</th><th>MODEL C-6.25 MWh</th></tr></thead><tbody>
+    <tr><td>Nominal Capacity</td><td class="td-amber">5,015.96 kWh</td><td class="td-amber">6,251.3 kWh</td></tr>
+    <tr><td>Power @ 0.5C</td><td class="td-amber">2,507.9 kW</td><td class="td-amber">3,125.6 kW</td></tr>
+    <tr><td>Cell</td><td>LFP 3.2V / 314 Ah</td><td>LFP 3.2V / 587 Ah</td></tr>
+    <tr><td>IP Rating</td><td colspan="2">Container IP55 / Module IP67</td></tr>
+    <tr><td>Cooling</td><td colspan="2">Liquid cooling</td></tr>
+    <tr><td>Fire Suppression</td><td colspan="2">FACP + sprinklers + aerosol</td></tr>
+    <tr><td>Communication</td><td colspan="2">CAN / Modbus 485 / TCP</td></tr>
+    <tr><td>Weight</td><td>42 Tonnes</td><td>49 Tonnes</td></tr>
+    <tr><td>Certifications</td><td colspan="2">IEC62619, UL1973, UL9540A, UN38.3, IEC62477-1</td></tr>
+    <tr><td>Indicative Price</td><td class="td-highlight">~₹3 Crore</td><td class="td-highlight">~₹3.5 Crore</td></tr>
+  </tbody></table></div>
+  <p class="prose"><strong>Target:</strong> DISCOMs (ESO compliance), large IPPs, co-located RE+BESS projects, standalone BESS tenders. Minimum 2 units per InSTS-connected project (≥5 MW threshold).</p>
+  <div class="chapter-nav"><button class="ch-nav-btn" onclick="goTo(&#39;ch5&#39;)">← PREVIOUS</button><div class="ch-nav-center">CH 06 / 14</div><div style="display:flex;gap:10px;"><button class="mark-done-btn" onclick="markDone(&#39;ch6&#39;,this)">MARK DONE ✓</button><button class="ch-nav-btn" onclick="goTo(&#39;ch7&#39;)">NEXT →</button></div></div>
+<div class="copyright-footer">© 2026 Polaris™. All rights reserved. This document is the intellectual property of Polaris and is intended solely for internal use by the Polaris Team. Unauthorised reproduction, distribution, or sharing outside the organisation is strictly prohibited.</div>
+</div>
+
+<div class="chapter-page" id="ch7">
+  <div class="chapter-header"><span class="chapter-track-tag tag-t2">TRACK 2 — SIZING &amp; ASSESSMENT</span><div class="chapter-num">CHAPTER 07 OF 14</div><h1 class="chapter-title">Thumb Rules Every Salesperson Must Know</h1><p class="chapter-subtitle">Memorise these. Use them in every customer meeting to size a system on the spot — before you even open a calculator.</p></div>
+  <div class="callout red"><div class="callout-title">IMPORTANT DISCLAIMER</div>Thumb rules give directional estimates — NOT a final system design. Always follow up with a detailed load study and engineering review before submitting a formal proposal.</div>
+  <h3 class="section-head">Rule 1 — Average Load from Bill</h3>
+  <div class="formula-box"><div class="formula-title">AVERAGE LOAD</div><div class="formula">Average Load (kW) = Monthly Units (kWh) ÷ (Days × Operating Hours)</div><div class="formula-note">Example: 30,000 kWh ÷ (30 days × 16 hrs) = 62.5 kW average load</div></div>
+  <h3 class="section-head">Rule 2 — Peak Demand vs Average Load Ratio</h3>
+  <div class="formula-box"><div class="formula-title">PEAK SHAVING OPPORTUNITY</div><div class="formula">Peak-to-Average Ratio = Max Demand (kVA) ÷ Average Load (kW)</div><div class="formula-note">Ratio &gt;1.5 → Strong peak shaving opportunity. Ratio &gt;2.0 → Excellent BESS candidate.</div></div>
+  <h3 class="section-head">Rule 3 — BESS Size for Peak Shaving</h3>
+  <div class="formula-box"><div class="formula-title">PEAK SHAVING SIZING</div><div class="formula">BESS Power (kW) = Peak Demand − Target Demand</div><div class="formula">BESS Energy (kWh) = BESS Power × Peak Duration (hours)</div><div class="formula-note">Example: Peak 180 kVA, Target 130 kVA → BESS 50 kW. Peak lasts 2 hrs → 100 kWh minimum.</div></div>
+  <h3 class="section-head">Rule 4 — DG Replacement Sizing</h3>
+  <div class="formula-box"><div class="formula-title">DG BACKUP SIZING</div><div class="formula">BESS Power (kW) = DG Set Capacity × 0.70</div><div class="formula">BESS Energy (kWh) = BESS Power × Backup Hours Required</div><div class="formula-note">Why 70%? DG sets are typically oversized. Match BESS to actual critical load, not DG nameplate.</div></div>
+  <h3 class="section-head">Rule 5 — BESS for Solar Integration</h3>
+  <div class="formula-box"><div class="formula-title">SOLAR + BESS SIZING (Model B)</div><div class="formula">BESS Energy (kWh) ≈ 50–70% of Solar kWp capacity</div><div class="formula-note">Example: 200 kWp solar → 100–140 kWh BESS minimum. April 2026 mandate = 50% of RE capacity, 2 hours duration.</div></div>
+  <h3 class="section-head">Rule 6 — Quick Monthly Saving Estimate</h3>
+  <div class="formula-box"><div class="formula-title">MONTHLY SAVING (BACK-OF-ENVELOPE)</div><div class="formula">ToD Saving (₹/month) = BESS Energy × ToD Differential × Cycles/Month</div><div class="formula">Demand Saving (₹/month) = Peak Reduction (kVA) × Demand Charge (₹/kVA)</div><div class="formula-note">ToD Differential = Peak tariff − Off-peak tariff (typically ₹1.50–₹2.50/kWh). Cycles/month = 25–26.</div></div>
+  <h3 class="section-head">Rule 7 — Simple Payback</h3>
+  <div class="formula-box"><div class="formula-title">SIMPLE PAYBACK PERIOD</div><div class="formula">Payback (years) = System Cost (₹) ÷ Annual Saving (₹)</div><div class="formula-note">Target: 3–5 years is acceptable. Under 4 years = strong close. Over 6 years = add compliance/ESG angle.</div></div>
+  <div class="callout"><div class="callout-title">MEMORISE THIS — THE QUICK MENTAL CHECK</div>Monthly bill above ₹3 Lakhs → almost certainly a good BESS candidate. DG runs more than 4 hrs/day → DG replacement alone can justify Model A. Solar above 100 kW planned → storage is now <strong>mandatory by law</strong>.</div>
+  <div class="chapter-nav"><button class="ch-nav-btn" onclick="goTo(&#39;ch6&#39;)">← PREVIOUS</button><div class="ch-nav-center">CH 07 / 14</div><div style="display:flex;gap:10px;"><button class="mark-done-btn" onclick="markDone(&#39;ch7&#39;,this)">MARK DONE ✓</button><button class="ch-nav-btn" onclick="goTo(&#39;ch8&#39;)">NEXT →</button></div></div>
+<div class="copyright-footer">© 2026 Polaris™. All rights reserved. This document is the intellectual property of Polaris and is intended solely for internal use by the Polaris Team. Unauthorised reproduction, distribution, or sharing outside the organisation is strictly prohibited.</div>
+</div>
+
+<div class="chapter-page" id="ch8">
+  <div class="chapter-header"><span class="chapter-track-tag tag-t2">TRACK 2 — SIZING &amp; ASSESSMENT</span><div class="chapter-num">CHAPTER 08 OF 14</div><h1 class="chapter-title">Site Assessment from the Electricity Bill</h1><p class="chapter-subtitle">A step-by-step process to go from a customer's bill to a BESS recommendation — in one meeting.</p></div>
+  <h3 class="section-head">The 6-Step Field Assessment Process</h3>
+  <ul class="step-list">
+    <li class="step-item"><div class="step-num">1</div><div class="step-body"><strong>Confirm Supply Type</strong> Ask: "Are you LT or HT?" LT bills show 415V/230V. HT bills show 11kV, 33kV etc. Note DISCOM name to apply correct tariff rates.</div></li>
+    <li class="step-item"><div class="step-num">2</div><div class="step-body"><strong>Extract the 7 Numbers</strong> Contract demand, max demand, units, energy charges, demand charges, PF, total bill. Write them down in front of the customer — it demonstrates professionalism.</div></li>
+    <li class="step-item"><div class="step-num">3</div><div class="step-body"><strong>Calculate Average Load</strong> Average Load = Monthly Units ÷ (Operating Days × Hours/Day). Ask customer how many days and hours they operate.</div></li>
+    <li class="step-item"><div class="step-num">4</div><div class="step-body"><strong>Identify Primary Value Driver</strong> Peak demand &gt;&gt; average load? → Peak shaving. DG running daily? → DG replacement. Have or plan solar? → Solar integration. HT ToD? → Energy arbitrage. Often 2–3 combined.</div></li>
+    <li class="step-item"><div class="step-num">5</div><div class="step-body"><strong>Apply the Thumb Rule</strong> Use Chapter 7 rules to estimate BESS power (kW) and energy (kWh). Round up to nearest UNITY model capacity.</div></li>
+    <li class="step-item"><div class="step-num">6</div><div class="step-body"><strong>Estimate Saving and Match to Model</strong> Calculate monthly saving (demand + ToD + DG). Divide annual saving into system cost for payback. Match to Model A, B, or C using Chapter 10 decision tree.</div></li>
+  </ul>
+  <h3 class="section-head">Worked Example — Pune MSME Factory, Maharashtra HT</h3>
+  <div class="example-box">
+    <div class="example-title">FIELD EXAMPLE — PUNE MSME FACTORY</div>
+    <div class="prose">
+      <strong>Bill data:</strong> Contract Demand 200 kVA | Max Demand 195 kVA | Units 42,000 kVAh | Demand Charge ₹200/kVA | Energy ₹7.10/kVAh | PF 0.87 | Total Bill ₹3.95L | 2 shifts (16 hrs/day) | DG 150 kVA, ~3 hrs/day<br><br>
+      <strong>Step 3 — Average Load:</strong> 42,000 ÷ (26 × 16) = <strong>100.96 kW</strong><br><br>
+      <strong>Step 4 — Value Drivers:</strong> Peak-to-average = 195 ÷ 100.96 = 1.93 → Strong peak shaving. DG: 78 hrs/month × 62.5 kW × ₹23 = ~₹1.12L/month DG cost.<br><br>
+      <strong>Step 5 — Sizing:</strong> Peak shaving → 50 kW / 100 kWh. DG replacement → 105 kW / 210 kWh. Combined: ~125 kW / 250 kWh → <strong>Model A-125-261 fits perfectly.</strong><br><br>
+      <strong>Step 6 — Savings:</strong> Demand: 45 kVA × ₹200 = ₹9,000/month | DG: ₹1.12L/month | ToD: 125 kW × 2h × ₹1.50 × 26 days = ₹9,750/month<br>
+      <strong>Total monthly: ~₹1.31L | Annual: ~₹15.7L | Payback: ₹50L ÷ ₹15.7L = 3.2 years ✓</strong>
+    </div>
+  </div>
+  <div class="chapter-nav"><button class="ch-nav-btn" onclick="goTo(&#39;ch7&#39;)">← PREVIOUS</button><div class="ch-nav-center">CH 08 / 14</div><div style="display:flex;gap:10px;"><button class="mark-done-btn" onclick="markDone(&#39;ch8&#39;,this)">MARK DONE ✓</button><button class="ch-nav-btn" onclick="goTo(&#39;ch9&#39;)">NEXT →</button></div></div>
+<div class="copyright-footer">© 2026 Polaris™. All rights reserved. This document is the intellectual property of Polaris and is intended solely for internal use by the Polaris Team. Unauthorised reproduction, distribution, or sharing outside the organisation is strictly prohibited.</div>
+</div>
+
+<div class="chapter-page" id="ch9">
+  <div class="chapter-header"><span class="chapter-track-tag tag-t2">TRACK 2 — SIZING &amp; ASSESSMENT</span><div class="chapter-num">CHAPTER 09 OF 14</div><h1 class="chapter-title">BESS Sizing Calculator</h1><p class="chapter-subtitle">Enter data from the customer's electricity bill. Get an instant system size estimate and UNITY model recommendation.</p></div>
+  <div class="callout red"><div class="callout-title">DISCLAIMER</div>This calculator uses thumb-rule logic for directional sizing only. All results must be validated by an engineering team before formal proposal submission.</div>
+  <div class="tool-box">
+    <div class="tool-title">BESS Sizing Tool</div>
+    <div class="tool-subtitle">Bill data → System size estimate → UNITY model recommendation</div>
+    <div class="form-row">
+      <div class="form-group"><label>STATE</label><select id="sz_state"><option value="mh">Maharashtra (MSEDCL)</option><option value="mp">Madhya Pradesh</option><option value="rj">Rajasthan</option><option value="uk">Uttarakhand (UPCL)</option><option value="gj">Gujarat</option></select></div>
+      <div class="form-group"><label>SUPPLY TYPE</label><select id="sz_supply"><option value="ht">HT (High Tension)</option><option value="lt">LT (Low Tension)</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>CONTRACT DEMAND / SANCTIONED LOAD (kVA or kW)</label><input type="number" id="sz_cd" placeholder="e.g. 200"></div>
+      <div class="form-group"><label>MAXIMUM DEMAND RECORDED (kVA)</label><input type="number" id="sz_md" placeholder="e.g. 185"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>MONTHLY UNITS CONSUMED (kWh or kVAh)</label><input type="number" id="sz_units" placeholder="e.g. 42000"></div>
+      <div class="form-group"><label>OPERATING HOURS PER DAY</label><select id="sz_hours"><option value="8">8 hrs (Single shift)</option><option value="16" selected="">16 hrs (Double shift)</option><option value="24">24 hrs (Continuous)</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>DG SET CAPACITY (kVA) — 0 if none</label><input type="number" id="sz_dg" placeholder="e.g. 125" value="0"></div>
+      <div class="form-group"><label>AVERAGE DG RUNTIME (hrs/day)</label><input type="number" id="sz_dghr" placeholder="e.g. 3" value="0"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>SOLAR STATUS</label><select id="sz_solar"><option value="no">No solar</option><option value="existing">Existing solar</option><option value="planned">Planning solar (&gt;100 kW)</option></select></div>
+      <div class="form-group"><label>TOTAL MONTHLY BILL (₹)</label><input type="number" id="sz_bill" placeholder="e.g. 395000"></div>
+    </div>
+    <button class="calc-btn" onclick="calculateBESS()">CALCULATE SYSTEM SIZE →</button>
+    <div class="result-box" id="sz_result">
+      <div class="result-grid" id="sz_result_grid"></div>
+      <div class="result-note" id="sz_result_note"></div>
+      <div class="result-recommend" id="sz_result_model"></div>
+    </div>
+  </div>
+  <div class="chapter-nav"><button class="ch-nav-btn" onclick="goTo(&#39;ch8&#39;)">← PREVIOUS</button><div class="ch-nav-center">CH 09 / 14</div><div style="display:flex;gap:10px;"><button class="mark-done-btn" onclick="markDone(&#39;ch9&#39;,this)">MARK DONE ✓</button><button class="ch-nav-btn" onclick="goTo(&#39;ch10&#39;)">NEXT →</button></div></div>
+<div class="copyright-footer">© 2026 Polaris™. All rights reserved. This document is the intellectual property of Polaris and is intended solely for internal use by the Polaris Team. Unauthorised reproduction, distribution, or sharing outside the organisation is strictly prohibited.</div>
+</div>
+
+<div class="chapter-page" id="ch10">
+  <div class="chapter-header"><span class="chapter-track-tag tag-t2">TRACK 2 — SIZING &amp; ASSESSMENT</span><div class="chapter-num">CHAPTER 10 OF 14</div><h1 class="chapter-title">Product Decision Tree</h1><p class="chapter-subtitle">Answer 3 questions about your customer. Land on the right UNITY model every time.</p></div>
+  <div class="tool-box" id="dtree_container">
+    <div class="tool-title">Which UNITY Model Fits?</div>
+    <div class="tool-subtitle">Answer the questions step by step</div>
+    <div id="dtree_q1" class="dtree-node"><div class="dtree-question">Q1. What is the customer's power requirement?</div><div class="dtree-options"><button class="dtree-btn" onclick="dtree(&#39;q1&#39;,&#39;small&#39;)">Up to 125 kW</button><button class="dtree-btn" onclick="dtree(&#39;q1&#39;,&#39;mid&#39;)">125 kW – 500 kW</button><button class="dtree-btn" onclick="dtree(&#39;q1&#39;,&#39;large&#39;)">Above 500 kW (MW scale)</button></div></div>
+    <div id="dtree_q2" class="dtree-node" style="display:none;"><div class="dtree-question">Q2. Does the customer have or plan solar PV?</div><div class="dtree-options"><button class="dtree-btn" onclick="dtree(&#39;q2&#39;,&#39;yes&#39;)">Yes — existing or planned solar</button><button class="dtree-btn" onclick="dtree(&#39;q2&#39;,&#39;no&#39;)">No solar — standalone BESS</button></div></div>
+    <div id="dtree_q3" class="dtree-node" style="display:none;"><div class="dtree-question">Q3. What is the primary use case?</div><div class="dtree-options"><button class="dtree-btn" onclick="dtree(&#39;q3&#39;,&#39;peak&#39;)">Peak shaving + DG replacement</button><button class="dtree-btn" onclick="dtree(&#39;q3&#39;,&#39;hybrid&#39;)">Solar integration + ToD shifting</button><button class="dtree-btn" onclick="dtree(&#39;q3&#39;,&#39;grid&#39;)">Grid-scale / DISCOM / IPP</button></div></div>
+    <div id="dtree_result" class="dtree-result"><div class="dtree-result-model" id="dtree_model_name"></div><div class="dtree-result-why" id="dtree_model_why"></div><button class="dtree-restart" onclick="resetDtree()">↺ START OVER</button></div>
+  </div>
+  <h3 class="section-head">Quick Reference — Model at a Glance</h3>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>MODEL</th><th>POWER</th><th>ENERGY</th><th>TYPE</th><th>PRIMARY FIT</th><th>PRICE</th></tr></thead><tbody>
+    <tr><td><span class="pill pill-a">MODEL A</span></td><td>105–125 kW<br><small>(×12 = 1.5 MW)</small></td><td>233–261 kWh<br><small>(×12 = 3.1 MWh)</small></td><td>C&amp;I All-in-One</td><td>MSME factory, commercial, DG replacement, MSEDCL bulk procurement</td><td>~₹50 L/unit</td></tr>
+    <tr><td><span class="pill pill-b">MODEL B</span></td><td>100–500 kW</td><td>261–1,044 kWh</td><td>Hybrid (Solar+BESS)</td><td>Solar+BESS compliance (April 2026), open access C&amp;I, IPP hybrid</td><td>₹55L–₹1.4Cr</td></tr>
+    <tr><td><span class="pill pill-c">MODEL C</span></td><td>2.5–3.1 MW</td><td>5.0–6.25 MWh</td><td>Containerised Utility</td><td>DISCOM ESO, large IPP, co-located RE+BESS, standalone ≥5 MW</td><td>₹3–3.5Cr/unit</td></tr>
+  </tbody></table></div>
+  <div class="chapter-nav"><button class="ch-nav-btn" onclick="goTo(&#39;ch9&#39;)">← PREVIOUS</button><div class="ch-nav-center">CH 10 / 14</div><div style="display:flex;gap:10px;"><button class="mark-done-btn" onclick="markDone(&#39;ch10&#39;,this)">MARK DONE ✓</button><button class="ch-nav-btn" onclick="goTo(&#39;ch11&#39;)">NEXT →</button></div></div>
+<div class="copyright-footer">© 2026 Polaris™. All rights reserved. This document is the intellectual property of Polaris and is intended solely for internal use by the Polaris Team. Unauthorised reproduction, distribution, or sharing outside the organisation is strictly prohibited.</div>
+</div>
+
+<div class="chapter-page" id="ch11">
+  <div class="chapter-header"><span class="chapter-track-tag tag-t3">TRACK 3 — POLICY &amp; SALES</span><div class="chapter-num">CHAPTER 11 OF 14</div><h1 class="chapter-title">Maharashtra RE &amp; BESS Policy 2025-36</h1><p class="chapter-subtitle">Explained in plain language. What it means for your customer — and your sales pipeline.</p></div>
+  <div class="callout blue"><div class="callout-title">POLICY BASICS</div>Full name: Maharashtra Renewable Energy and Energy Storage Policy 2025-26 to 2035-36. Issued as Government Resolution, March 2026. Effective until 31 March 2036. Supersedes the 2020 RE Policy. Regulator: MERC.</div>
+  <h3 class="section-head">6 Policy Provisions That Create Sales Opportunities</h3>
+  <h4 class="sub-head">1. April 2026 Storage Mandate — Your Biggest Opportunity</h4>
+  <p class="prose">From April 2026, any RE project above 100 kW seeking grid connectivity <strong>must install minimum storage equal to 50% of RE capacity for 2 hours duration.</strong> Every solar/wind developer without a connected project needs BESS. This is law — not optional.</p>
+  <div class="callout"><div class="callout-title">SALES SCRIPT</div>"Your 300 kW solar project needs 150 kW of BESS for at least 2 hours — that's 300 kWh. Model B-250-522 covers this perfectly. Without storage, your connectivity application will not be approved."</div>
+  <h4 class="sub-head">2. Energy Storage Obligation (ESO) — DISCOM Demand</h4>
+  <p class="prose">Every DISCOM must procure storage = <strong>10% of electricity demand by FY 2035-36.</strong> 85% of stored energy must come from renewables. MSEDCL, Tata Power Distribution, Adani Electricity will all issue large BESS tenders. Model C is the product for these.</p>
+  <h4 class="sub-head">3. Zero Transmission Charges for BESS Charging</h4>
+  <p class="prose">BESS drawing power for intermediate storage is <strong>exempt from transmission charges, wheeling charges, electricity duty, and cross-subsidy surcharge</strong> — provided stored energy is consumed within Maharashtra. This dramatically improves ToD arbitrage economics.</p>
+  <h4 class="sub-head">4. MSME Bulk Procurement Program</h4>
+  <p class="prose">MSEDCL will run bulk procurement for <strong>BESS systems between 10–100 kW with 2–4 hours storage</strong> for MSME consumers. Partial financial support from <strong>Harit Urja Nidhi</strong> fund. Model A sits directly in this window.</p>
+  <h4 class="sub-head">5. Non-Agricultural Tax Waived</h4>
+  <p class="prose">NA tax and premium is <strong>waived</strong> for RE and BESS projects. Streamlined single window portal. Simplified registration for projects up to 5 MW. One significant land cost barrier removed for Model C deployments.</p>
+  <h4 class="sub-head">6. Distributed BESS for Rural Feeders</h4>
+  <p class="prose">10% of ESO target to be met through decentralised ESS — deployed for rural feeder reliability, critical social infrastructure, and urban areas with high rooftop solar. Model A at substation level, Model C for urban applications.</p>
+  <h3 class="section-head">Maharashtra's Energy Numbers — Know These</h3>
+  <div class="info-grid">
+    <div class="info-card"><div class="info-card-label">CURRENT DEMAND</div><div class="info-card-val">202 BU</div><div class="info-card-desc">FY 2024-25 electricity demand</div></div>
+    <div class="info-card"><div class="info-card-label">2030 TARGET</div><div class="info-card-val">50%</div><div class="info-card-desc">Electricity from renewables by FY 2029-30</div></div>
+    <div class="info-card"><div class="info-card-label">2036 TARGET</div><div class="info-card-val">65%</div><div class="info-card-desc">RE share of electricity demand</div></div>
+    <div class="info-card"><div class="info-card-label">BESS NATIONAL NEED</div><div class="info-card-val">47 GW</div><div class="info-card-desc">236 GWh needed nationally by 2031-32</div></div>
+    <div class="info-card"><div class="info-card-label">ROOFTOP SOLAR</div><div class="info-card-val">5 GW</div><div class="info-card-desc">Installed in Maharashtra as of Jan 2026</div></div>
+    <div class="info-card"><div class="info-card-label">PEAK DEMAND</div><div class="info-card-val">30.7 GW</div><div class="info-card-desc">All-time high, March 2025</div></div>
+  </div>
+  <div class="chapter-nav"><button class="ch-nav-btn" onclick="goTo(&#39;ch10&#39;)">← PREVIOUS</button><div class="ch-nav-center">CH 11 / 14</div><div style="display:flex;gap:10px;"><button class="mark-done-btn" onclick="markDone(&#39;ch11&#39;,this)">MARK DONE ✓</button><button class="ch-nav-btn" onclick="goTo(&#39;ch12&#39;)">NEXT →</button></div></div>
+<div class="copyright-footer">© 2026 Polaris™. All rights reserved. This document is the intellectual property of Polaris and is intended solely for internal use by the Polaris Team. Unauthorised reproduction, distribution, or sharing outside the organisation is strictly prohibited.</div>
+</div>
+
+<div class="chapter-page" id="ch12">
+  <div class="chapter-header"><span class="chapter-track-tag tag-t3">TRACK 3 — POLICY &amp; SALES</span><div class="chapter-num">CHAPTER 12 OF 14</div><h1 class="chapter-title">ALMM &amp; Solar PV Cell Regulations</h1><p class="chapter-subtitle">What changed with MNRE's ALMM List-II — and how to use this in your customer conversations.</p></div>
+  <h3 class="section-head">What is ALMM?</h3>
+  <p class="prose"><strong>ALMM</strong> = Approved List of Models and Manufacturers. MNRE's mandatory procurement list. Any solar project needing government-approved components must use ALMM-listed manufacturers. Two lists: List-I (modules) and List-II (cells).</p>
+  <h3 class="section-head">What Changed — July 2025</h3>
+  <p class="prose">MNRE O.M. dated <strong>28 July 2025</strong> extended ALMM to solar PV cells (List-II). Cut-off date = 1 month after List-II publication. Projects with bid submission on/before cut-off are exempt from List-II.</p>
+  <div class="callout"><div class="callout-title">THE CUT-OFF DATE RULE</div>Projects where last bid submission was ON OR BEFORE the cut-off date are <strong>exempt from ALMM List-II</strong> — even if commissioned after 1 June 2026. They still need List-I compliance.</div>
+  <h3 class="section-head">Key Exemptions</h3>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>SCENARIO</th><th>ALMM LIST-II APPLICABLE?</th></tr></thead><tbody>
+    <tr><td>Bid submitted on/before cut-off date</td><td class="td-highlight">EXEMPT</td></tr>
+    <tr><td>Net Metering / OA commissioned before 1 June 2026</td><td class="td-highlight">EXEMPT</td></tr>
+    <tr><td>CPSU Scheme Phase-II (DCR)</td><td class="td-warn">NOT EXEMPT — domestic cells mandatory</td></tr>
+    <tr><td>PM KUSUM B &amp; C (new projects)</td><td class="td-warn">NOT EXEMPT — DCR still applies</td></tr>
+    <tr><td>PM Surya Ghar: Muft Bijli Yojana</td><td class="td-warn">NOT EXEMPT — DCR still applies</td></tr>
+    <tr><td>PM KUSUM-C (LoA issued ≤31.03.2024)</td><td class="td-highlight">EXEMPT from domestic cell requirement</td></tr>
+  </tbody></table></div>
+  <div class="callout green"><div class="callout-title">USE ALMM AS A CONVERSATION OPENER</div>When a solar developer is navigating ALMM complexity, say: "While you're restructuring your module sourcing, this is also the time to add storage — which is mandatory above 100 kW anyway. Our BESS has no ALMM requirements. IEC62619, UL1973, UN38.3 certified — already aligned with MNRE quality standards."</div>
+  <div class="chapter-nav"><button class="ch-nav-btn" onclick="goTo(&#39;ch11&#39;)">← PREVIOUS</button><div class="ch-nav-center">CH 12 / 14</div><div style="display:flex;gap:10px;"><button class="mark-done-btn" onclick="markDone(&#39;ch12&#39;,this)">MARK DONE ✓</button><button class="ch-nav-btn" onclick="goTo(&#39;ch13&#39;)">NEXT →</button></div></div>
+<div class="copyright-footer">© 2026 Polaris™. All rights reserved. This document is the intellectual property of Polaris and is intended solely for internal use by the Polaris Team. Unauthorised reproduction, distribution, or sharing outside the organisation is strictly prohibited.</div>
+</div>
+
+<div class="chapter-page" id="ch13">
+  <div class="chapter-header"><span class="chapter-track-tag tag-t3">TRACK 3 — POLICY &amp; SALES</span><div class="chapter-num">CHAPTER 13 OF 14</div><h1 class="chapter-title">ROI &amp; Payback Calculator</h1><p class="chapter-subtitle">Calculate the customer's annual savings and payback period — state-wise tariffs built in. Use this live in front of the customer.</p></div>
+  <div class="callout red"><div class="callout-title">DISCLAIMER</div>Indicative tariff rates for FY 2025-26 from official DISCOM orders. Always verify against the customer's actual bill before presenting final ROI figures.</div>
+  <div class="tool-box">
+    <div class="tool-title">BESS ROI Calculator</div>
+    <div class="tool-subtitle">Customer data → Annual saving + payback period</div>
+    <div class="form-row">
+      <div class="form-group"><label>STATE</label><select id="roi_state" onchange="updateTariffs()"><option value="mh">Maharashtra (MSEDCL)</option><option value="mp">Madhya Pradesh</option><option value="rj">Rajasthan</option><option value="uk">Uttarakhand (UPCL)</option><option value="gj">Gujarat</option></select></div>
+      <div class="form-group"><label>SUPPLY TYPE</label><select id="roi_supply" onchange="updateTariffs()"><option value="ht">HT Industrial</option><option value="lt_ind">LT Industrial</option><option value="lt_com">LT Commercial</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>EFFECTIVE TARIFF (₹/kWh) — auto-filled, verify with bill</label><input type="number" id="roi_tariff" step="0.1" placeholder="e.g. 7.10"></div>
+      <div class="form-group"><label>DEMAND CHARGE (₹/kVA/month)</label><input type="number" id="roi_dc" placeholder="e.g. 200"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>BESS POWER (kW)</label><input type="number" id="roi_bess_kw" placeholder="e.g. 125"></div>
+      <div class="form-group"><label>BESS ENERGY (kWh)</label><input type="number" id="roi_bess_kwh" placeholder="e.g. 261"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>PEAK DEMAND REDUCTION (kVA)</label><input type="number" id="roi_pd_red" placeholder="e.g. 40" value="0"></div>
+      <div class="form-group"><label>TOD DIFFERENTIAL (₹/kWh)</label><input type="number" id="roi_tod" step="0.1" placeholder="e.g. 1.75" value="1.75"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>DG RUNTIME (hrs/day) — 0 if no DG</label><input type="number" id="roi_dg_hr" placeholder="e.g. 3" value="0"></div>
+      <div class="form-group"><label>DG LOAD DURING RUNTIME (kW)</label><input type="number" id="roi_dg_load" placeholder="e.g. 80" value="0"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>SYSTEM COST (₹ Lakhs)</label><input type="number" id="roi_cost" placeholder="e.g. 50"></div>
+      <div class="form-group"><label>OPERATING DAYS PER MONTH</label><input type="number" id="roi_days" placeholder="e.g. 26" value="26"></div>
+    </div>
+    <button class="calc-btn" onclick="calculateROI()">CALCULATE ROI →</button>
+    <div class="result-box" id="roi_result">
+      <div class="result-grid" id="roi_result_grid"></div>
+      <div class="result-note" id="roi_result_note"></div>
+    </div>
+  </div>
+  <div class="chapter-nav"><button class="ch-nav-btn" onclick="goTo(&#39;ch12&#39;)">← PREVIOUS</button><div class="ch-nav-center">CH 13 / 14</div><div style="display:flex;gap:10px;"><button class="mark-done-btn" onclick="markDone(&#39;ch13&#39;,this)">MARK DONE ✓</button><button class="ch-nav-btn" onclick="goTo(&#39;ch14&#39;)">NEXT →</button></div></div>
+<div class="copyright-footer">© 2026 Polaris™. All rights reserved. This document is the intellectual property of Polaris and is intended solely for internal use by the Polaris Team. Unauthorised reproduction, distribution, or sharing outside the organisation is strictly prohibited.</div>
+</div>
+
+<div class="chapter-page" id="ch14">
+  <div class="chapter-header"><span class="chapter-track-tag tag-t3">TRACK 3 — POLICY &amp; SALES</span><div class="chapter-num">CHAPTER 14 OF 14</div><h1 class="chapter-title">Sales Playbook</h1><p class="chapter-subtitle">How to open, qualify, build the case, handle objections, and close. For junior and senior both.</p></div>
+  <h3 class="section-head">The 5 Stages of the Sales Conversation</h3>
+  <h4 class="sub-head">Stage 1 — The Opening (First 2 minutes)</h4>
+  <p class="prose">Never open with the product. Open with the problem.</p>
+  <div class="callout"><div class="callout-title">FOR MSME / FACTORY OWNER</div>"I know electricity costs are a big part of your monthly expenses. We've been helping factories like yours reduce that by 15–25% without changing anything about how they operate. Can I show you how?"</div>
+  <div class="callout blue"><div class="callout-title">FOR SOLAR DEVELOPER / EPC</div>"From April 2026, any solar project above 100 kW needs battery storage to get connectivity approval. Have you already factored that into your upcoming project design?"</div>
+  <div class="callout green"><div class="callout-title">FOR COMMERCIAL / IT PARK</div>"Your electricity bill has two parts most people don't focus on — the demand charge and the peak hours surcharge. Together these can be 20–30% of the total bill. We have a system that automatically reduces both."</div>
+  <h4 class="sub-head">Stage 2 — Qualification (5–10 minutes)</h4>
+  <p class="prose">Ask the 5 questions from Chapter 4. Collect the bill. Also ask: DG situation and cost? Solar plans? Expansion plans? Who else is in the decision loop?</p>
+  <h4 class="sub-head">Stage 3 — Building the Case (10–15 minutes)</h4>
+  <ul class="step-list">
+    <li class="step-item"><div class="step-num">1</div><div class="step-body"><strong>Show the problem in numbers:</strong> "Your demand charge this month was ₹37,000. Reduce peak by 45 kVA = ₹9,000 saved every month. ₹1.08L/year — just from peak shaving."</div></li>
+    <li class="step-item"><div class="step-num">2</div><div class="step-body"><strong>Show the full saving:</strong> Add demand saving + ToD saving + DG saving. Show the total clearly.</div></li>
+    <li class="step-item"><div class="step-num">3</div><div class="step-body"><strong>Show the payback:</strong> "System costs ₹50L. You save ₹15.7L/year. That's 3.2 years payback. After that, every rupee saved is pure profit for 7+ years."</div></li>
+    <li class="step-item"><div class="step-num">4</div><div class="step-body"><strong>Add the compliance angle if applicable:</strong> "Your 200 kWp rooftop solar project needs 100 kW of storage for connectivity approval. BESS is not optional — it's built into your project cost."</div></li>
+  </ul>
+  <h4 class="sub-head">Stage 4 — Objection Handling</h4>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>OBJECTION</th><th>RESPONSE</th></tr></thead><tbody>
+    <tr><td>"Too expensive"</td><td>Reframe as investment: ₹50L cost, ₹15L/year saving = 3.2 year payback, then 7 years pure saving. MSEDCL subsidy available for MSMEs.</td></tr>
+    <tr><td>"We'll wait and see"</td><td>April 2026 mandate is in effect now. Waiting means solar projects can't get connectivity. Early movers get better pricing and timelines.</td></tr>
+    <tr><td>"Battery safety concerns"</td><td>UNITY uses LFP — no thermal runaway. IP66 weatherproof. Pack-level + cabin-level fire suppression. Certified IEC62619, UL1973. Same chemistry used in grid storage worldwide.</td></tr>
+    <tr><td>"How long will it last?"</td><td>LFP = 3,000–6,000 cycles. One cycle/day = 8–16 years daily use. Lifecycle economics are strong.</td></tr>
+    <tr><td>"We don't understand the technology"</td><td>BMS and EMS run automatically — your team doesn't need to operate anything. Remote monitoring from our end. Simpler than running a DG set.</td></tr>
+  </tbody></table></div>
+  <h4 class="sub-head">Stage 5 — Closing</h4>
+  <div class="callout"><div class="callout-title">THE SOFT CLOSE</div>"Based on what we've discussed, Model A-125-261 makes strong sense for your facility. Let me take your last 3 months of bills, run a proper engineering assessment, and come back with a detailed proposal. Can we schedule that for next week?"</div>
+  <div class="callout blue"><div class="callout-title">THE URGENCY CLOSE (for solar developers)</div>"Your project submission is in [X weeks]. Storage needs to be in the design document. If we don't start the technical discussion this week, we may not have time before your deadline. Let's fix a call this week."</div>
+  <h3 class="section-head">Segment-wise Pitch Summary</h3>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>SEGMENT</th><th>OPEN WITH</th><th>MODEL</th><th>URGENCY</th></tr></thead><tbody>
+    <tr><td><strong>MSME Factory</strong></td><td>DG cost + demand charge savings. MSEDCL subsidy now.</td><td><span class="pill pill-a">MODEL A</span></td><td class="td-warn">HIGH</td></tr>
+    <tr><td><strong>C&amp;I Open Access</strong></td><td>April 2026 storage mandate. No storage = no connectivity.</td><td><span class="pill pill-b">MODEL B</span></td><td class="td-warn">CRITICAL</td></tr>
+    <tr><td><strong>Solar EPC / Developer</strong></td><td>Mandatory bundling every project above 100 kW.</td><td><span class="pill pill-b">MODEL B</span> <span class="pill pill-c">MODEL C</span></td><td class="td-warn">HIGH</td></tr>
+    <tr><td><strong>DISCOM / Utility</strong></td><td>ESO obligation = 10% of demand by 2035. Tenders coming.</td><td><span class="pill pill-c">MODEL C</span></td><td class="td-amber">MEDIUM</td></tr>
+    <tr><td><strong>Commercial Building</strong></td><td>Peak + ToD saving. ESG. Smart building credentials.</td><td><span class="pill pill-a">MODEL A</span> <span class="pill pill-b">MODEL B</span></td><td class="td-amber">MEDIUM</td></tr>
+  </tbody></table></div>
+  <div class="callout"><div class="callout-title">FINAL REMINDER FOR EVERY SALESPERSON</div>You are not selling a battery. You are selling <strong>lower electricity bills, reliability, compliance, and financial return.</strong> Lead with the customer's pain. Back it with numbers. Close with a clear next step.</div>
+  <div class="chapter-nav"><button class="ch-nav-btn" onclick="goTo(&#39;ch13&#39;)">← PREVIOUS</button><div class="ch-nav-center">CH 14 / 14 — COMPLETED</div><div style="display:flex;gap:10px;"><button class="mark-done-btn" onclick="markDone(&#39;ch14&#39;,this)">MARK DONE ✓</button><button class="ch-nav-btn" onclick="goTo(&#39;cover&#39;)">↑ BACK TO START</button></div></div>
+<div class="copyright-footer">© 2026 Polaris™. All rights reserved. This document is the intellectual property of Polaris and is intended solely for internal use by the Polaris Team. Unauthorised reproduction, distribution, or sharing outside the organisation is strictly prohibited.</div>
+</div>
+
+</div>
+<script>
+const chapters = ['cover','ch1','ch2','ch3','ch4','ch5','ch6','ch7','ch8','ch9','ch10','ch11','ch12','ch13','ch14'];
+const doneChapters = new Set();
+function goTo(id) {
+  chapters.forEach(ch => {
+    const el = document.getElementById(ch);
+    if (!el) return;
+    if (ch === 'cover') el.style.display = (id === 'cover') ? 'flex' : 'none';
+    else el.classList.toggle('active', ch === id);
+  });
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo(0,0);
+  if (window.innerWidth <= 768) document.getElementById('sidebar').classList.remove('open');
+}
+function markDone(id, btn) {
+  doneChapters.add(id);
+  btn.textContent = 'DONE ✓';
+  btn.classList.add('done');
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) { navEl.classList.add('done'); navEl.querySelector('.nav-check').style.color = '#1a7a4a'; }
+  const pct = Math.round((doneChapters.size / (chapters.length - 1)) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+const tariffs = {
+  mh: { ht: 7.10, lt_ind: 8.00, lt_com: 10.00, dc: 200, tod_diff: 1.75 },
+  mp: { ht: 10.60, lt_ind: 8.00, lt_com: 8.75, dc: 150, tod_diff: 2.00 },
+  rj: { ht: 6.50, lt_ind: 7.50, lt_com: 8.25, dc: 300, tod_diff: 1.50 },
+  uk: { ht: 7.50, lt_ind: 7.65, lt_com: 7.50, dc: 130, tod_diff: 1.50 },
+  gj: { ht: 6.00, lt_ind: 4.65, lt_com: 4.65, dc: 100, tod_diff: 0.80 }
+};
+function updateTariffs() {
+  const s = document.getElementById('roi_state').value;
+  const sup = document.getElementById('roi_supply').value;
+  const t = tariffs[s];
+  if (!t) return;
+  document.getElementById('roi_tariff').value = t[sup] || t.ht;
+  document.getElementById('roi_dc').value = t.dc;
+  document.getElementById('roi_tod').value = t.tod_diff;
+}
+function calculateBESS() {
+  const state = document.getElementById('sz_state').value;
+  const supply = document.getElementById('sz_supply').value;
+  const cd = parseFloat(document.getElementById('sz_cd').value) || 0;
+  const md = parseFloat(document.getElementById('sz_md').value) || 0;
+  const units = parseFloat(document.getElementById('sz_units').value) || 0;
+  const hours = parseFloat(document.getElementById('sz_hours').value) || 16;
+  const dg = parseFloat(document.getElementById('sz_dg').value) || 0;
+  const dghr = parseFloat(document.getElementById('sz_dghr').value) || 0;
+  const solar = document.getElementById('sz_solar').value;
+  const bill = parseFloat(document.getElementById('sz_bill').value) || 0;
+  if (!units || !hours) { alert('Please enter Monthly Units and Operating Hours.'); return; }
+  const days = 26;
+  const avgLoad = Math.round(units / (days * hours));
+  const peakRatio = md > 0 ? (md / avgLoad).toFixed(2) : 'N/A';
+  const dgLoad = dg * 0.70;
+  let bessKW = 0, bessKWh = 0, primaryUseCase = '';
+  if (md > avgLoad * 1.3 && md > 0) {
+    const pr = Math.min(md - avgLoad * 1.1, md * 0.30);
+    bessKW = Math.max(bessKW, Math.round(pr));
+    bessKWh = Math.max(bessKWh, Math.round(bessKW * 2));
+    primaryUseCase = 'Peak shaving';
+  }
+  if (dg > 0 && dghr > 0) {
+    const dk = Math.round(dgLoad), dkh = Math.round(dgLoad * dghr);
+    if (dk > bessKW) { bessKW = dk; bessKWh = Math.max(bessKWh, dkh); }
+    primaryUseCase = primaryUseCase ? primaryUseCase + ' + DG replacement' : 'DG replacement';
+  }
+  if (solar === 'planned') {
+    const spk = Math.round(cd * 0.5), spkh = Math.round(spk * 2);
+    if (spk > bessKW) { bessKW = spk; bessKWh = Math.max(bessKWh, spkh); }
+    primaryUseCase = primaryUseCase ? primaryUseCase + ' + Solar mandate compliance' : 'Solar mandate compliance (mandatory April 2026)';
+  }
+  if (bessKW < 30) bessKW = 30;
+  if (bessKWh < 60) bessKWh = 60;
+  const t = tariffs[state];
+  const tariffRate = supply === 'ht' ? t.ht : (supply === 'lt_ind' ? t.lt_ind : t.lt_com);
+  const effectiveTariff = bill > 0 ? (bill / units).toFixed(2) : tariffRate.toFixed(2);
+  let model = '', modelWhy = '';
+  if (solar === 'existing' || solar === 'planned') {
+    if (bessKW <= 500) { model = 'MODEL B'; modelWhy = 'DC-coupled hybrid system for solar + BESS. Mandatory for grid connectivity of solar projects above 100 kW from April 2026.'; }
+    else { model = 'MODEL C'; modelWhy = 'Large-scale solar+BESS project requiring containerised utility-grade storage.'; }
+  } else if (bessKW <= 125) {
+    model = 'MODEL A'; modelWhy = bessKW <= 100 ? 'C&I All-in-One. Eligible for MSEDCL bulk procurement program (10–100 kW range).' : 'Single unit covers requirement. Can scale to 12 units in parallel if needed.';
+  } else if (bessKW <= 500) {
+    model = 'MODEL A (Multiple) or MODEL B'; modelWhy = 'Standalone BESS: use ' + Math.ceil(bessKW/125) + ' units of Model A in parallel. If solar planned, switch to Model B for better economics.';
+  } else {
+    model = 'MODEL C'; modelWhy = 'MW-scale requirement. Consider ' + Math.ceil(bessKWh/5000) + ' units of Model C (5 MWh each).';
+  }
+  document.getElementById('sz_result_grid').innerHTML = `
+    <div class="result-item"><div class="result-label">AVERAGE LOAD</div><div class="result-val">${avgLoad}</div><div class="result-unit">kW</div></div>
+    <div class="result-item"><div class="result-label">PEAK-TO-AVG RATIO</div><div class="result-val ${parseFloat(peakRatio) > 1.5 ? 'green' : 'amber'}">${peakRatio}</div><div class="result-unit">${parseFloat(peakRatio) > 1.5 ? '↑ Strong' : 'Moderate'}</div></div>
+    <div class="result-item"><div class="result-label">BESS POWER</div><div class="result-val green">${bessKW}</div><div class="result-unit">kW</div></div>
+    <div class="result-item"><div class="result-label">BESS ENERGY</div><div class="result-val green">${bessKWh}</div><div class="result-unit">kWh</div></div>
+    <div class="result-item"><div class="result-label">EFFECTIVE TARIFF</div><div class="result-val">₹${effectiveTariff}</div><div class="result-unit">/unit (all-in)</div></div>
+    <div class="result-item"><div class="result-label">USE CASE</div><div class="result-val" style="font-size:0.9rem;margin-top:4px;">${primaryUseCase || 'ToD arbitrage'}</div></div>`;
+  document.getElementById('sz_result_note').innerHTML = '<strong>Note:</strong> Thumb-rule estimates only. Formal engineering study required before proposal. Assumes 0.5C discharge (2-hour full discharge) and daily cycling.';
+  document.getElementById('sz_result_model').innerHTML = `<div class="result-recommend-label">RECOMMENDED UNITY MODEL</div><div class="result-recommend-text"><strong style="font-size:1.2rem;color:var(--amber2)">${model}</strong><br>${modelWhy}</div>`;
+  document.getElementById('sz_result').classList.add('show');
+}
+function calculateROI() {
+  const tariffRate = parseFloat(document.getElementById('roi_tariff').value) || 0;
+  const dc = parseFloat(document.getElementById('roi_dc').value) || 0;
+  const bessKW = parseFloat(document.getElementById('roi_bess_kw').value) || 0;
+  const bessKWh = parseFloat(document.getElementById('roi_bess_kwh').value) || 0;
+  const pdRed = parseFloat(document.getElementById('roi_pd_red').value) || 0;
+  const todDiff = parseFloat(document.getElementById('roi_tod').value) || 0;
+  const dgHr = parseFloat(document.getElementById('roi_dg_hr').value) || 0;
+  const dgLoad = parseFloat(document.getElementById('roi_dg_load').value) || 0;
+  const cost = parseFloat(document.getElementById('roi_cost').value) || 0;
+  const days = parseFloat(document.getElementById('roi_days').value) || 26;
+  if (!bessKW || !bessKWh || !cost) { alert('Please fill in BESS Power, Energy, and System Cost.'); return; }
+  const demandSaving = pdRed * dc;
+  const todSaving = bessKWh * todDiff * days * 0.85;
+  const dgSaving = dgLoad * dgHr * days * (22 - tariffRate);
+  const totalMonthly = demandSaving + todSaving + Math.max(0, dgSaving);
+  const totalAnnual = totalMonthly * 12;
+  const payback = cost > 0 ? ((cost * 100000) / totalAnnual).toFixed(1) : 'N/A';
+  const roi10yr = totalAnnual * 10 - cost * 100000;
+  const pb = parseFloat(payback);
+  document.getElementById('roi_result_grid').innerHTML = `
+    <div class="result-item"><div class="result-label">DEMAND SAVING</div><div class="result-val ${demandSaving>0?'green':''}">₹${Math.round(demandSaving/1000)}K</div><div class="result-unit">/month</div></div>
+    <div class="result-item"><div class="result-label">TOD SAVING</div><div class="result-val ${todSaving>0?'green':''}">₹${Math.round(todSaving/1000)}K</div><div class="result-unit">/month</div></div>
+    <div class="result-item"><div class="result-label">DG SAVING</div><div class="result-val ${dgSaving>0?'green':''}">₹${Math.round(Math.max(0,dgSaving)/1000)}K</div><div class="result-unit">/month</div></div>
+    <div class="result-item"><div class="result-label">ANNUAL SAVING</div><div class="result-val green">₹${(totalAnnual/100000).toFixed(2)}L</div><div class="result-unit">/year</div></div>
+    <div class="result-item"><div class="result-label">SIMPLE PAYBACK</div><div class="result-val ${pb<4?'green':pb<6?'amber':'red'}">${payback}</div><div class="result-unit">years</div></div>
+    <div class="result-item"><div class="result-label">10-YEAR NET BENEFIT</div><div class="result-val ${roi10yr>0?'green':'red'}">₹${(roi10yr/100000).toFixed(1)}L</div><div class="result-unit">net of cost</div></div>`;
+  const assessment = pb < 3 ? '✅ Excellent — under 3 years. Close with confidence.' : pb < 4.5 ? '✅ Strong — 3–4.5 years. Standard BESS proposition.' : pb < 6 ? '⚠️ Moderate — add DG saving or compliance angle.' : '⚠️ Weaker on pure economics — emphasise compliance, ESG, and reliability.';
+  document.getElementById('roi_result_note').innerHTML = `<strong>Assessment:</strong> ${assessment}<br><br><em>Tariffs are indicative FY 2025-26. ToD saving assumes 1 cycle/day at 85% round-trip efficiency. DG saving = (₹22/kWh DG cost minus grid tariff) × runtime. Verify all figures against actual bill.</em>`;
+  document.getElementById('roi_result').classList.add('show');
+}
+let dtreeAnswers = {};
+function dtree(question, answer) {
+  dtreeAnswers[question] = answer;
+  const qEl = document.getElementById('dtree_' + question);
+  if (qEl) qEl.querySelectorAll('.dtree-btn').forEach(b => b.classList.remove('selected'));
+  event.target.classList.add('selected');
+  if (question === 'q1') {
+    if (answer === 'large') showResult('MODEL C', 'MW-scale requirement needs a containerised utility-grade system. Model C (5 MWh or 6.25 MWh per container) is designed for DISCOM ESO compliance, large IPP projects, and standalone BESS above 5 MW on InSTS.');
+    else document.getElementById('dtree_q2').style.display = 'block';
+  } else if (question === 'q2') {
+    if (answer === 'yes') showResult('MODEL B', 'DC-coupled hybrid integrating solar PV and BESS at the DC bus. Fulfils the mandatory storage requirement for RE projects above 100 kW from April 2026. Available in 100 kW / 250 kW / 500 kW configurations.');
+    else document.getElementById('dtree_q3').style.display = 'block';
+  } else if (question === 'q3') {
+    if (answer === 'peak') showResult('MODEL A', 'C&I All-in-One. Standalone BESS for peak shaving and DG replacement. Up to 125 kW / 261 kWh per unit. Scalable to 12 units in parallel. IP66 outdoor-rated. Eligible for MSEDCL MSME bulk procurement program.');
+    else if (answer === 'hybrid') showResult('MODEL B', 'Hybrid system for solar + storage. Even without current solar, if the customer plans solar, Model B is the right choice — handles both on one DC bus with better efficiency and single system management.');
+    else showResult('MODEL C', 'Grid-scale containerised system. For DISCOM applications, large IPP projects, standalone BESS tenders, and utility-scale RE+storage. SCADA-compatible with CAN/Modbus/TCP communication.');
+  }
+}
+function showResult(model, why) {
+  document.getElementById('dtree_model_name').textContent = model;
+  document.getElementById('dtree_model_why').textContent = why;
+  document.getElementById('dtree_result').classList.add('show');
+}
+function resetDtree() {
+  dtreeAnswers = {};
+  ['q1','q2','q3'].forEach(q => {
+    const el = document.getElementById('dtree_' + q);
+    if (el) { el.style.display = q === 'q1' ? 'block' : 'none'; el.querySelectorAll('.dtree-btn').forEach(b => b.classList.remove('selected')); }
+  });
+  document.getElementById('dtree_result').classList.remove('show');
+}
+window.onload = function() { goTo('cover'); updateTariffs(); document.getElementById('cover').style.display = 'flex'; };
+</script>
+
+
+</body></html>
